@@ -223,16 +223,14 @@ python scripts/generate_anki_cards.py --no-audio                  # skip ffmpeg 
 python scripts/generate_anki_cards.py --out my_deck.apkg --deck-name "Quran::My Deck"
 ```
 
-Each card embeds an adjustable cloze slider (0/10/25/50/75/90/95%, same
-masking algorithm and seeding as the web app's player) over the full
-Quarter-Hizb plus the ayah immediately before and after it. At the beginning
-and end of the Quran, only the available adjacent ayah is included. All of
-this text participates in masking and the corresponding audio is included.
-A QH crossing a Surah boundary is supported: its per-Surah audio clips are
-trimmed and concatenated. Every Surah used by either the QH or its adjacent
-context must have `data/output/verified/<NNN>_aligned.json`; audio generation
-also requires `data/processed_audio/<NNN>.wav`. Therefore context can require
-an adjacent verified Surah even when the QH itself does not cross a boundary.
+Each card uses the canonical 15-line Madinah Mushaf layout and treats each page
+as a recall block. A round plays only its new ayah, reveals that ayah and the
+previously covered ayahs on its page, then hides the text for a cumulative
+recitation period. An ayah scrubber supports interruption and replay. A QH
+crossing a Surah boundary is supported: its ordinary per-Surah audio clips are
+trimmed and concatenated, while JavaScript seeks to each ayah boundary. Every
+Surah used by the QH must have `data/output/verified/<NNN>_aligned.json`; audio
+generation also requires `data/processed_audio/<NNN>.wav`.
 See `scripts/anki_export/README.md` for implementation details and caveats.
 
 Re-running the generator after verifying more Surahs is safe and

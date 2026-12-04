@@ -144,7 +144,7 @@ def build_model() -> genanki.Model:
     )
 
 
-def main(argv: list[str] | None = None) -> None:
+def generate_adjustable_cloze(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     parser.add_argument("--qh-start", type=int, default=1)
@@ -243,6 +243,15 @@ def main(argv: list[str] | None = None) -> None:
             print(f"  QH {qh_id}: missing {missing}")
         if len(skipped) > 10:
             print(f"  ... and {len(skipped) - 10} more")
+
+
+def main(argv: list[str] | None = None) -> None:
+    """Generate the current page-based listen/recite Quarter-Hizb cards."""
+    try:
+        from scripts.generate_recitation_cards import main as generate_recitation_cards
+    except ModuleNotFoundError:  # Support direct legacy-script execution.
+        from generate_recitation_cards import main as generate_recitation_cards
+    generate_recitation_cards(argv)
 
 
 if __name__ == "__main__":

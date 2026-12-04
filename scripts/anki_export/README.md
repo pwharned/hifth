@@ -1,23 +1,18 @@
-# Anki export: adjustable-cloze Quarter-Hizb cards
+# Anki export: page-based Quarter-Hizb recitation cards
 
-Generates one Anki flashcard per Quarter-Hizb (QH), each embedding a live
-JS cloze-slider over the app's masking algorithm (`MaskEngine`, seeded by
-QH id, additive across levels 0/10/25/50/75/90/95). Unlike native Anki
-cloze, the *whole card* is the memorization target: the full QH plus one ayah
-immediately before and after it when available. The slider controls how much
-of that text is blanked while reading, and the card includes audio for the
-same expanded range.
+Generates one interactive listen/recite card per Quarter-Hizb (QH). Cards use
+the canonical 15-line Madinah Mushaf, play one new ayah per round, and provide
+a cumulative memory-recall period within each Mushaf page block.
 
-Only Surahs with a verified aligned JSON (`data/output/verified/*.json`)
-are included; QH spans or their adjacent context needing un-verified Surahs
-are skipped and reported in the summary.
+Only Surahs with a verified aligned JSON (`data/output/verified/*.json`) are
+included; QH spans needing unverified Surahs are skipped and reported.
 
 ## Run
 
 ```bash
 python scripts/generate_anki_cards.py                       # attempt all QH IDs 1-240
 python scripts/generate_anki_cards.py --qh-start 1 --qh-end 20
-python scripts/generate_anki_cards.py --no-audio   # skip ffmpeg trimming, smaller/faster
+python scripts/generate_anki_cards.py --no-audio   # structural export without audio
 ```
 
 Output: `data/output/anki/quran_quarter_hizb.apkg` (import directly into Anki).
@@ -25,22 +20,53 @@ Re-importing a regenerated package with updates enabled replaces existing QH
 notes by stable GUID while preserving their review scheduling. After updating
 audio, **Tools > Check Media** can remove old clips that Anki no longer uses.
 
+The exporter reuses the original Quarter-Hizb model, deck, and stable
+note GUIDs. Importing its package updates existing cards while preserving their
+review scheduling:
+
+```bash
+python scripts/generate_recitation_cards.py --qh-start 1 --qh-end 20
+```
+
+It creates `data/output/anki/quran_quarter_hizb.apkg` in the existing
+`Quran::Quarter-Hizb Memorization` deck. Each canonical Mushaf page is
+a recall block. A round plays only its new ayah, then pauses long enough to
+recite from the first target ayah on that page through the new ayah. The
+front indicates whether to listen or recite, reveals the cumulative passage as
+recitation guidance, and displays a countdown to the next phase. Because cumulative
+practice grows quadratically, start with a small `--qh-start/--qh-end` range.
+
+By default the card renders the complete canonical 15-line Mushaf pages containing
+the QH. Page metadata and QCF4 fonts are cached under `data/qcf4/`, and the needed
+fonts are embedded in the APKG for offline use. The page scales as a unit and does
+not reflow its lines. Completed cumulative ayahs are emphasized, future ayahs are
+dimmed, and surrounding page context remains visible. `--no-mushaf` disables this
+renderer for offline structural testing.
+
+The card includes an ayah scrubber with previous/next controls. Scrubbing does
+not play audio accidentally; **Play this ayah** starts the selected round. The
+APKG contains one ordinary QH audio clip, and card JavaScript seeks to each
+ayah boundary, pauses it, runs the cumulative page-recall timer, and advances.
+It does not bake repetition or silence into specialized audio files.
+
+During **Listen**, the current ayah and previously covered target ayahs on its
+page are revealed in their fixed Mushaf positions. During **Recite**, every
+Quran glyph is hidden without collapsing the page layout. The learner can scrub
+back and replay any ayah to reveal and check that cumulative point again.
+
+Madinah Mushaf fonts and Quran text © King Fahd Glorious Quran Printing Complex
+(مجمع الملك فهد لطباعة المصحف الشريف). QCF4 packaging and page metadata are from
+[`quran-qcf4`](https://github.com/MohamadHajjRabee/quran-qcf4); calligraphy is by
+Uthman Taha. These assets must remain unmodified and are used for Quranic rendering.
+
 ## Notes / caveats
 
-- The slider's JS runs inline in the Anki card template (works in Anki
-  Desktop, AnkiDroid, AnkiMobile — all support inline `<script>` in
-  templates). It is *not* native cloze deletion.
-- Masking is computed independently per Surah-segment within a QH (same
-  as the app), using a single seed = QH id. Adjacent context participates in
-  masking.
+- The player and scrubber use inline JavaScript supported by Anki Desktop,
+  AnkiDroid, and AnkiMobile.
 - Audio is trimmed per QH from `data/processed_audio/<surah>.wav` using
   first/last word timestamps (+250ms pad) and concatenated across Surah
   boundaries. Missing processed audio or an ffmpeg failure skips the card
   unless `--no-audio` is used.
-- Every Surah used by the QH or its adjacent context must be verified. This
-  can require the previous or next Surah even when the QH itself is contained
-  within one Surah. Cross-Surah QHs are supported when all required verified
-  JSON and processed WAV files exist.
-- `quran_data.py` / `mask_engine.py` are maintained independently from the
-  Scala `QuranData`/`MaskEngine`. The adjacent-ayah expansion is specific to
-  Anki generation and does not change the web player.
+- Cross-Surah QHs are supported when all required verified JSON and processed
+  WAV files exist.
+- `quran_data.py` remains independently maintained from the Scala `QuranData`.

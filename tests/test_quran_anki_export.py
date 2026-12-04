@@ -14,6 +14,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 from anki_export import quran_data as qd  # noqa: E402
+from generate_recitation_cards import build_timeline  # noqa: E402
 
 
 class QuranDataContextTests(unittest.TestCase):
@@ -101,6 +102,7 @@ class QuranAnkiPackageTests(unittest.TestCase):
                     "--qh-end",
                     "2",
                     "--no-audio",
+                    "--no-mushaf",
                     "--out",
                     str(output),
                 ],
@@ -120,12 +122,65 @@ class QuranAnkiPackageTests(unittest.TestCase):
             self.assertEqual(len(rows), 1)
             guid, raw_fields = rows[0]
             fields = raw_fields.split("\x1f")
-            words = json.loads(fields[2])
+            card_data = json.loads(fields[2])
+            ayahs = card_data["ayahs"]
             self.assertEqual(guid, "sSkVEfS8ui")
             self.assertEqual(fields[0], "2")
-            self.assertEqual(len(words), 346)
-            self.assertEqual({word["a"] for word in words}, set(range(25, 45)))
-            self.assertEqual({word["s"] for word in words}, {0})
+            self.assertEqual([ayah["number"] for ayah in ayahs], list(range(26, 44)))
+            self.assertEqual({ayah["page"] for ayah in ayahs}, {0})
+
+    def test_recitation_timeline_plays_new_ayah_and_accumulates_page_pause(self) -> None:
+        timeline = build_timeline(
+            [
+                {"surah": 1, "page": 1, "start_ms": 1_000, "end_ms": 1_500},
+                {"surah": 1, "page": 1, "start_ms": 1_600, "end_ms": 2_600},
+                {"surah": 1, "page": 2, "start_ms": 2_700, "end_ms": 3_200},
+            ]
+        )
+        self.assertEqual(len(timeline), 3)
+        self.assertEqual([item["start"] for item in timeline], [0, 0, 2])
+        self.assertEqual([item["through"] for item in timeline], [1, 2, 3])
+        self.assertEqual([item["recite_ms"] for item in timeline], [1_000, 2_500, 1_000])
+        self.assertEqual(timeline[1]["audio_start_ms"], 850)
+        self.assertEqual(timeline[1]["audio_end_ms"], 1_850)
+
+    def test_recitation_generator_reuses_existing_model_and_guid(self) -> None:
+        try:
+            import genanki  # noqa: F401
+        except ImportError:
+            self.skipTest("genanki is not installed")
+
+        with tempfile.TemporaryDirectory() as temp_dir_name:
+            temp_dir = Path(temp_dir_name)
+            output = temp_dir / "recitation-qh2.apkg"
+            subprocess.run(
+                [
+                    sys.executable, "-B",
+                    str(REPO_ROOT / "scripts" / "generate_recitation_cards.py"),
+                    "--qh-start", "2", "--qh-end", "2", "--no-audio",
+                    "--no-mushaf",
+                    "--out", str(output),
+                ],
+                cwd=REPO_ROOT,
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            collection_path = temp_dir / "recitation.anki2"
+            with zipfile.ZipFile(output) as package:
+                collection_path.write_bytes(package.read("collection.anki2"))
+            with sqlite3.connect(collection_path) as collection:
+                rows = collection.execute("SELECT guid, mid, flds FROM notes").fetchall()
+            self.assertEqual(len(rows), 1)
+            guid, model_id, raw_fields = rows[0]
+            fields = raw_fields.split("\x1f")
+            card_data = json.loads(fields[2])
+            ayahs = card_data["ayahs"]
+            timeline = card_data["timeline"]
+            self.assertEqual(guid, "sSkVEfS8ui")
+            self.assertEqual(model_id, 1607392837)
+            self.assertEqual([ayah["number"] for ayah in ayahs], list(range(26, 44)))
+            self.assertEqual(len(timeline), 18)
 
 
 if __name__ == "__main__":
