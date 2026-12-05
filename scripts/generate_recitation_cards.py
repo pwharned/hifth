@@ -140,7 +140,7 @@ def build_exercise_audio(qh_id: int, ayahs: list[dict], media_dir: Path) -> Path
 def build_model() -> genanki.Model:
     return genanki.Model(
         MODEL_ID,
-        "Quran Quarter-Hizb (Adjustable Cloze)",
+        "Quran Quarter-Hizb Recitation",
         fields=[
             {"name": "QHId"}, {"name": "SurahLabel"}, {"name": "WordsJson"},
             {"name": "FullTextHtml"}, {"name": "AudioTag"},

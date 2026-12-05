@@ -20,12 +20,12 @@ Re-importing a regenerated package with updates enabled replaces existing QH
 notes by stable GUID while preserving their review scheduling. After updating
 audio, **Tools > Check Media** can remove old clips that Anki no longer uses.
 
-The exporter reuses the original Quarter-Hizb model, deck, and stable
+The canonical exporter reuses the original Quarter-Hizb model, deck, and stable
 note GUIDs. Importing its package updates existing cards while preserving their
 review scheduling:
 
 ```bash
-python scripts/generate_recitation_cards.py --qh-start 1 --qh-end 20
+python scripts/generate_anki_cards.py --qh-start 1 --qh-end 20
 ```
 
 It creates `data/output/anki/quran_quarter_hizb.apkg` in the existing

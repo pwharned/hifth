@@ -32,27 +32,30 @@ scheduled recall.
 The generated deck divides the Quran into its 240 traditional Quarter-Hizb
 sections. Each card includes:
 
-- Arabic text aligned with your chosen recording
-- Audio clipped directly from that recording
-- The preceding and following ayahs where available, for practising transitions
-- An adjustable mask that gradually removes visual support
+- Exact 15-line Madinah Mushaf pages with canonical word positioning
+- Ayah-level audio clipped directly from your chosen recording
+- Page-based cumulative recall periods with a visible countdown
+- An ayah scrubber for replaying or resuming an interrupted session
 - Anki scheduling that brings difficult passages back more often
 
-The study philosophy is simple: begin by listening and reading, gradually hide
-more of the text, and move toward reciting the passage independently. A typical
-review might look like this:
+![Quarter-Hizb recitation card showing the Madinah Mushaf page, timer, audio player, and ayah scrubber](docs/images/quarter-hizb-recitation-card.png)
 
-1. Listen to the recitation while following the visible Arabic text.
-2. Recite along until the passage becomes familiar.
-3. Increase the masking level and reconstruct the hidden words.
-4. Attempt the complete passage from memory.
-5. Reveal the text, listen again, and assess your recall.
+The canonical card format treats each Mushaf page as a memorization block. A
+typical review proceeds as follows:
+
+1. Play the next new ayah while following it and the earlier covered ayahs in
+   their fixed Mushaf positions.
+2. When playback stops, the Quran text is hidden and the recall timer begins.
+3. Recite from the first target ayah on that page through the newly learned
+   ayah.
+4. If necessary, scrub back and replay an ayah to check the passage.
+5. Continue until the page block and Quarter-Hizb are complete.
 6. Let Anki schedule the next review.
 
-The preceding and following context helps you practise entering and leaving a
-memorized section rather than learning it in isolation. You can begin with only
-the Surahs you are studying and add more later without losing existing Anki
-review history.
+The page-based blocks preserve the spatial memory of the printed Mushaf while
+the increasing recall period practises transitions between ayahs. You can begin
+with only the Surahs you are studying and add more later without losing existing
+Anki review history.
 
 At a high level, the project takes your Surah audio, obtains the corresponding
 Uthmani text, matches each word to its position in the recording, and packages
