@@ -49,6 +49,12 @@ APKG contains one ordinary QH audio clip, and card JavaScript seeks to each
 ayah boundary, pauses it, runs the cumulative page-recall timer, and advances.
 It does not bake repetition or silence into specialized audio files.
 
+Word aligners can leave gaps or overlaps at ayah boundaries. Export therefore
+derives contiguous playback spans without rewriting the verified word data. A
+positive gap is assigned to the preceding ayah so its trailing recitation is
+not cut off; an overlap is split at its midpoint. Consequently, one ayah's
+playback end is exactly the following ayah's playback start.
+
 During **Listen**, the current ayah and previously covered target ayahs on its
 page are revealed in their fixed Mushaf positions. During **Recite**, every
 Quran glyph is hidden without collapsing the page layout. The learner can scrub

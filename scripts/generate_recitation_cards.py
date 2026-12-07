@@ -71,15 +71,40 @@ def _audio_groups(ayahs: list[dict]) -> list[list[dict]]:
     return groups
 
 
+def assign_contiguous_boundaries(ayahs: list[dict]) -> None:
+    """Convert noisy word edges into gapless, non-overlapping ayah spans.
+
+    Forced alignment can end an ayah before its trailing recitation has
+    finished, or copy a nearby timestamp across an ayah boundary. For a
+    positive gap, assign the entire interval to the preceding ayah so it cannot
+    be cut off. For an overlap, split the overlap at its midpoint. The first
+    and last ayahs retain a small outer pad.
+    """
+    for group in _audio_groups(ayahs):
+        group[0]["playback_start_ms"] = max(0.0, group[0]["start_ms"] - AUDIO_PAD_MS)
+        for current, following in zip(group, group[1:]):
+            current_end = float(current["end_ms"])
+            following_start = float(following["start_ms"])
+            boundary = (
+                following_start
+                if following_start >= current_end
+                else (current_end + following_start) / 2.0
+            )
+            current["playback_end_ms"] = boundary
+            following["playback_start_ms"] = boundary
+        group[-1]["playback_end_ms"] = group[-1]["end_ms"] + AUDIO_PAD_MS
+
+
 def assign_audio_offsets(ayahs: list[dict]) -> None:
     """Assign positions in the normal, contiguous QH audio clip."""
+    assign_contiguous_boundaries(ayahs)
     cursor = 0.0
     for group in _audio_groups(ayahs):
-        source_start = max(0.0, group[0]["start_ms"] - AUDIO_PAD_MS)
-        source_end = group[-1]["end_ms"] + AUDIO_PAD_MS
+        source_start = group[0]["playback_start_ms"]
+        source_end = group[-1]["playback_end_ms"]
         for ayah in group:
-            ayah["audio_start_ms"] = cursor + ayah["start_ms"] - source_start
-            ayah["audio_end_ms"] = cursor + ayah["end_ms"] - source_start
+            ayah["audio_start_ms"] = cursor + ayah["playback_start_ms"] - source_start
+            ayah["audio_end_ms"] = cursor + ayah["playback_end_ms"] - source_start
         cursor += source_end - source_start
 
 
@@ -93,7 +118,7 @@ def build_timeline(ayahs: list[dict], *_legacy: object) -> list[dict]:
         page_starts.setdefault(page, index)
         block_start = page_starts[page]
         recite_ms = sum(
-            item["end_ms"] - item["start_ms"] + (2 * AUDIO_PAD_MS)
+            item["audio_end_ms"] - item["audio_start_ms"]
             for item in ayahs[block_start:index + 1]
         )
         timeline.append({
@@ -120,11 +145,11 @@ def build_exercise_audio(qh_id: int, ayahs: list[dict], media_dir: Path) -> Path
     try:
         clips = []
         for index, group in enumerate(_audio_groups(ayahs), start=1):
+            assign_contiguous_boundaries(group)
             clip = media_dir / f"_tmp_recite_{qh_id:03d}_segment_{index}.mp3"
             source = AUDIO_DIR / f'{group[0]["surah"]:03d}.wav'
             trim_audio(
-                source, clip, group[0]["start_ms"], group[-1]["end_ms"],
-                padding_before_ms=AUDIO_PAD_MS, padding_after_ms=AUDIO_PAD_MS,
+                source, clip, group[0]["playback_start_ms"], group[-1]["playback_end_ms"],
             )
             clips.append(clip)
             temporary.append(clip)

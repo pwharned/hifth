@@ -14,7 +14,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 from anki_export import quran_data as qd  # noqa: E402
-from generate_recitation_cards import build_timeline  # noqa: E402
+from generate_recitation_cards import assign_contiguous_boundaries, build_timeline  # noqa: E402
 
 
 class QuranDataContextTests(unittest.TestCase):
@@ -140,9 +140,25 @@ class QuranAnkiPackageTests(unittest.TestCase):
         self.assertEqual(len(timeline), 3)
         self.assertEqual([item["start"] for item in timeline], [0, 0, 2])
         self.assertEqual([item["through"] for item in timeline], [1, 2, 3])
-        self.assertEqual([item["recite_ms"] for item in timeline], [1_000, 2_500, 1_000])
+        self.assertEqual([item["recite_ms"] for item in timeline], [850, 1_950, 750])
         self.assertEqual(timeline[1]["audio_start_ms"], 850)
-        self.assertEqual(timeline[1]["audio_end_ms"], 1_850)
+        self.assertEqual(timeline[1]["audio_end_ms"], 1_950)
+        self.assertEqual(
+            [item["audio_end_ms"] for item in timeline[:-1]],
+            [item["audio_start_ms"] for item in timeline[1:]],
+        )
+
+    def test_contiguous_boundaries_fill_gaps_and_split_overlaps(self) -> None:
+        ayahs = [
+            {"surah": 1, "start_ms": 1_000, "end_ms": 1_500},
+            {"surah": 1, "start_ms": 2_000, "end_ms": 3_000},
+            {"surah": 1, "start_ms": 2_800, "end_ms": 4_000},
+        ]
+        assign_contiguous_boundaries(ayahs)
+        self.assertEqual(ayahs[0]["playback_end_ms"], 2_000)
+        self.assertEqual(ayahs[1]["playback_start_ms"], 2_000)
+        self.assertEqual(ayahs[1]["playback_end_ms"], 2_900)
+        self.assertEqual(ayahs[2]["playback_start_ms"], 2_900)
 
     def test_recitation_generator_reuses_existing_model_and_guid(self) -> None:
         try:
