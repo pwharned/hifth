@@ -1,0 +1,73 @@
+{
+  "surah_number": 1,
+  "expected_ayah_count": 7,
+  "audio_duration_ms": 45897.1,
+  "strategy": "canonical_ayah_ctc_blocks",
+  "alignment_model": "rabah2026/wav2vec2-large-xlsr-53-arabic-quran-v_final",
+  "includes_bismillah": false,
+  "ayahs": [
+    {
+      "surah": 1,
+      "ayah": 1,
+      "text": "بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",
+      "start_ms": 0.0,
+      "end_ms": 7586.1,
+      "confidence": 0.75938,
+      "strategy": "canonical_ayah_ctc_blocks"
+    },
+    {
+      "surah": 1,
+      "ayah": 2,
+      "text": "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ",
+      "start_ms": 7586.1,
+      "end_ms": 13010.5,
+      "confidence": 0.817565,
+      "strategy": "canonical_ayah_ctc_blocks"
+    },
+    {
+      "surah": 1,
+      "ayah": 3,
+      "text": "ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ",
+      "start_ms": 13010.5,
+      "end_ms": 14992.1,
+      "confidence": 0.803864,
+      "strategy": "canonical_ayah_ctc_blocks"
+    },
+    {
+      "surah": 1,
+      "ayah": 4,
+      "text": "مَـٰلِكِ يَوْمِ ٱلدِّينِ",
+      "start_ms": 14992.1,
+      "end_ms": 17093.8,
+      "confidence": 0.819809,
+      "strategy": "canonical_ayah_ctc_blocks"
+    },
+    {
+      "surah": 1,
+      "ayah": 5,
+      "text": "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",
+      "start_ms": 17093.8,
+      "end_ms": 23118.7,
+      "confidence": 0.860776,
+      "strategy": "canonical_ayah_ctc_blocks"
+    },
+    {
+      "surah": 1,
+      "ayah": 6,
+      "text": "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ",
+      "start_ms": 23118.7,
+      "end_ms": 26181.2,
+      "confidence": 0.824218,
+      "strategy": "canonical_ayah_ctc_blocks"
+    },
+    {
+      "surah": 1,
+      "ayah": 7,
+      "text": "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ",
+      "start_ms": 26181.2,
+      "end_ms": 45897.1,
+      "confidence": 0.870763,
+      "strategy": "canonical_ayah_ctc_blocks"
+    }
+  ]
+}

@@ -9,6 +9,7 @@ class QuranAlignment:
     surahs: tuple[int, ...]
     device: str = "cuda"
     backend_dir: Path = Path("hifth/backend/src/main/resources/static/data/surah")
+    strategy: str = "ayah"
 
     def apply(self) -> dict[str, tuple[int, ...]]:
         from scripts.run_pipeline import run_surah
@@ -18,7 +19,7 @@ class QuranAlignment:
             raise ValueError(f"invalid Surah numbers: {invalid}")
         passed, failed = [], []
         for surah in self.surahs:
-            (passed if run_surah(surah, self.device, self.backend_dir) else failed).append(surah)
+            (passed if run_surah(surah, self.device, self.backend_dir, self.strategy) else failed).append(surah)
         return {"passed": tuple(passed), "failed": tuple(failed)}
 
 

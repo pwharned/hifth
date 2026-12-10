@@ -115,8 +115,10 @@ data/
   text/              - cached Uthmani text per Surah
   processed_audio/   - normalized 16kHz mono WAVs (pipeline output)
   output/
-    aligned/         - raw WhisperX alignment output (pre-QA)
-    verified/        - QA-passed alignment JSON (promoted from aligned/)
+    ayah_aligned/    - direct canonical ayah alignment output (pre-QA)
+    ayah_verified/   - QA-passed ayah boundaries used by Anki cards
+    aligned/         - optional repetition-aware word alignment output
+    verified/        - QA-passed word data used by the legacy web player
     anki/            - generated .apkg deck output
 
 hifth/                    - legacy Quran memorization app with its own SBT build
@@ -128,9 +130,14 @@ hifth/                    - legacy Quran memorization app with its own SBT build
 
 ## Generating alignment data for the entire Quran
 
-The alignment pipeline (`src/quran_alignment/`) is what everything else is
-built on: it turns raw recitation MP3s + the Uthmani text into per-word
-millisecond timestamps, one JSON file per Surah.
+The canonical alignment pipeline directly force-aligns small ordered blocks of
+known ayah text with a Quran-recitation CTC acoustic model. It does not
+transcribe the recitation first. Adjacent blocks overlap by one ayah for context,
+and the resulting starts define one contiguous interval per ayah for playback.
+
+The separate repetition-aware word strategy remains available for applications
+that need word highlighting. It deliberately transcribes first because a reciter
+may repeat words within an ayah.
 
 ### 1. Environment
 
@@ -140,9 +147,8 @@ conda activate quran
 python -m pip install -e .
 ```
 
-Requires `ffmpeg` on PATH (used both by the pipeline and the Anki audio
-export) and a CUDA GPU for reasonable `align` speed (`--device cpu` works
-but is much slower for `medium`-sized Whisper).
+Requires `ffmpeg` on PATH for normalization and Anki audio export. A CUDA GPU is
+recommended for CTC acoustic-model inference; `--device cpu` also works.
 
 ### 2. Inputs
 
@@ -171,11 +177,10 @@ predownloaded. Existing cache files are reused.
 
 ### 3. Run the pipeline
 
-Each Surah goes through three steps — `normalize` (→ 16kHz mono WAV) →
-`align` (two-pass WhisperX transcription + forced alignment) → `validate`
-(QA checks; promotes `data/output/aligned/` → `data/output/verified/` on
-success, and copies the verified JSON into the backend's static
-resources for the web app).
+Each Surah goes through three canonical steps: normalization to a 16 kHz mono
+WAV, direct alignment of canonical ayah text, and validation. Validation requires
+every ayah, optional Bismillah handling, contiguous boundaries, a first start of
+zero, and a final end equal to the complete recording duration.
 
 For the **entire Quran** (all 114 Surahs):
 
@@ -189,23 +194,24 @@ For a subset (e.g. resuming after a failure, or just a few Surahs):
 python scripts/run_pipeline.py --surahs 1 2 3 --device cpu
 ```
 
-The runner prints a pass/fail summary at the end and exits non-zero if any
-Surah failed. Negative or zero word durations and word-count mismatches are
-hard validation failures and prevent promotion. Long silence gaps and low
-alignment-confidence scores are warnings: they are logged for inspection but
-do not prevent promotion or make validation exit unsuccessfully. Confidence
-is checked only when WhisperX supplies a numeric score; unavailable confidence
-is stored as `null` rather than treated as zero. Re-run the specific alignment
-step after fixing a hard failure:
+The repetition-aware word strategy is explicit and is not used by the cards:
 
 ```bash
-python -m src.quran_alignment.align --surah N --device cuda
-python -m src.quran_alignment.validate --surah N
+python scripts/run_pipeline.py --surahs 1 2 3 --strategy word --device cuda
 ```
 
-Only Surahs present in `data/output/verified/` are usable by either
-downstream output (web app or Anki export) — partial Quran coverage is
-fine, both consumers simply skip whatever isn't verified yet.
+The runner prints a pass/fail summary and exits non-zero if any Surah fails.
+Re-run a specific canonical alignment after fixing a hard failure:
+
+```bash
+python -m src.quran_alignment.ayah_align --surah N --device cuda
+python -m src.quran_alignment.ayah_validate --surah N
+```
+
+Cards require canonical text plus a promoted artifact in
+`data/output/ayah_verified/`. Partial Quran coverage is fine; unavailable
+Quarter-Hizb spans are skipped. The legacy web player continues to consume the
+separate word artifacts in `data/output/verified/`.
 
 ## Generating a full Anki deck
 

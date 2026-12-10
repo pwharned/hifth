@@ -55,6 +55,7 @@ def _parser() -> argparse.ArgumentParser:
     align_group.add_argument("--surahs", nargs="+", type=int)
     align_group.add_argument("--all", action="store_true")
     align.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
+    align.add_argument("--strategy", choices=("ayah", "word"), default="ayah")
     export = quran_commands.add_parser("export")
     export.add_argument("--out", type=Path)
     export.add_argument("--qh-start", type=int, default=1)
@@ -91,7 +92,7 @@ def main(argv: Sequence[str] | None = None) -> None:
 
         if args.quran_command == "align":
             surahs = tuple(range(1, 115)) if args.all else tuple(args.surahs)
-            result = QuranAlignment(surahs, args.device).apply()
+            result = QuranAlignment(surahs, args.device, strategy=args.strategy).apply()
             print(json.dumps(result))
             if result["failed"]:
                 raise SystemExit(1)

@@ -4,8 +4,9 @@ Generates one interactive listen/recite card per Quarter-Hizb (QH). Cards use
 the canonical 15-line Madinah Mushaf, play one new ayah per round, and provide
 a cumulative memory-recall period within each Mushaf page block.
 
-Only Surahs with a verified aligned JSON (`data/output/verified/*.json`) are
-included; QH spans needing unverified Surahs are skipped and reported.
+Only Surahs with verified direct ayah alignment
+(`data/output/ayah_verified/*_ayahs.json`) are included. Canonical text comes
+from `data/text/`; legacy word alignment is not required by the cards.
 
 ## Run
 
@@ -39,8 +40,8 @@ practice grows quadratically, start with a small `--qh-start/--qh-end` range.
 By default the card renders the complete canonical 15-line Mushaf pages containing
 the QH. Page metadata and QCF4 fonts are cached under `data/qcf4/`, and the needed
 fonts are embedded in the APKG for offline use. The page scales as a unit and does
-not reflow its lines. Completed cumulative ayahs are emphasized, future ayahs are
-dimmed, and surrounding page context remains visible. `--no-mushaf` disables this
+not reflow its lines. Covered ayahs are visible while listening; all Quran text
+is hidden during recall without moving its layout. `--no-mushaf` disables this
 renderer for offline structural testing.
 
 The card includes an ayah scrubber with previous/next controls. Scrubbing does
@@ -49,11 +50,9 @@ APKG contains one ordinary QH audio clip, and card JavaScript seeks to each
 ayah boundary, pauses it, runs the cumulative page-recall timer, and advances.
 It does not bake repetition or silence into specialized audio files.
 
-Word aligners can leave gaps or overlaps at ayah boundaries. Export therefore
-derives contiguous playback spans without rewriting the verified word data. A
-positive gap is assigned to the preceding ayah so its trailing recitation is
-not cut off; an overlap is split at its midpoint. Consequently, one ayah's
-playback end is exactly the following ayah's playback start.
+Verified ayah artifacts already cover the entire Surah contiguously: every end
+is the following ayah's start, the first segment begins at zero, and the final
+segment ends at the recording duration. The exporter preserves those boundaries.
 
 During **Listen**, the current ayah and previously covered target ayahs on its
 page are revealed in their fixed Mushaf positions. During **Recite**, every
@@ -70,7 +69,7 @@ Uthman Taha. These assets must remain unmodified and are used for Quranic render
 - The player and scrubber use inline JavaScript supported by Anki Desktop,
   AnkiDroid, and AnkiMobile.
 - Audio is trimmed per QH from `data/processed_audio/<surah>.wav` using
-  first/last word timestamps (+250ms pad) and concatenated across Surah
+  verified ayah boundaries and concatenated across Surah
   boundaries. Missing processed audio or an ffmpeg failure skips the card
   unless `--no-audio` is used.
 - Cross-Surah QHs are supported when all required verified JSON and processed

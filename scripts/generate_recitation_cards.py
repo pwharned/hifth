@@ -21,6 +21,8 @@ except ModuleNotFoundError:
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 VERIFIED_DIR = REPO_ROOT / "data" / "output" / "verified"
+AYAH_VERIFIED_DIR = REPO_ROOT / "data" / "output" / "ayah_verified"
+TEXT_DIR = REPO_ROOT / "data" / "text"
 AUDIO_DIR = REPO_ROOT / "data" / "processed_audio"
 DEFAULT_OUT = REPO_ROOT / "data" / "output" / "anki" / "quran_quarter_hizb.apkg"
 QCF4_CACHE_DIR = REPO_ROOT / "data" / "qcf4"
@@ -29,7 +31,7 @@ QCF4_CACHE_DIR = REPO_ROOT / "data" / "qcf4"
 MODEL_ID = 1607392837
 DECK_ID = 1607392900
 AUDIO_PAD_MS = 250
-AUDIO_VERSION = "seek_v1"
+AUDIO_VERSION = "ayah_v1"
 
 
 def audio_filename(qh_id: int) -> str:
@@ -39,25 +41,43 @@ def audio_filename(qh_id: int) -> str:
 
 def load_surah_words(surah_number: int) -> list[dict] | None:
     path = VERIFIED_DIR / f"{surah_number:03d}_aligned.json"
+    if path.exists():
+        with path.open(encoding="utf-8") as source:
+            return json.load(source)["words"]
+    text_path = TEXT_DIR / f"{surah_number:03d}_uthmani.json"
+    if text_path.exists():
+        return json.loads(text_path.read_text(encoding="utf-8"))
+    return None
+
+
+def load_ayah_boundaries(surah_number: int) -> dict[int, dict] | None:
+    path = AYAH_VERIFIED_DIR / f"{surah_number:03d}_ayahs.json"
     if not path.exists():
         return None
-    with path.open(encoding="utf-8") as source:
-        return json.load(source)["words"]
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {int(item["ayah"]): item for item in data["ayahs"]}
 
 
-def group_ayahs(segments: list[qd.Segment], cache: dict[int, list[dict] | None]) -> list[dict]:
+def group_ayahs(
+    segments: list[qd.Segment],
+    cache: dict[int, list[dict] | None],
+    boundary_cache: dict[int, dict[int, dict] | None] | None = None,
+) -> list[dict]:
     ayahs: list[dict] = []
     for segment in segments:
         words = cache[segment.surah_number] or []
         for ayah_number in range(segment.start_ayah, segment.end_ayah + 1):
             ayah_words = [word for word in words if word["ayah"] == ayah_number]
             if ayah_words:
+                boundary = (boundary_cache or {}).get(segment.surah_number)
+                timing = boundary.get(ayah_number) if boundary else None
                 ayahs.append({
                     "surah": segment.surah_number,
                     "number": ayah_number,
                     "text": " ".join(word["text"] for word in ayah_words),
-                    "start_ms": ayah_words[0]["start_ms"],
-                    "end_ms": ayah_words[-1]["end_ms"],
+                    "start_ms": timing["start_ms"] if timing else ayah_words[0]["start_ms"],
+                    "end_ms": timing["end_ms"] if timing else ayah_words[-1]["end_ms"],
+                    "boundary_strategy": timing.get("strategy") if timing else "legacy_word",
                 })
     return ayahs
 
@@ -81,7 +101,11 @@ def assign_contiguous_boundaries(ayahs: list[dict]) -> None:
     and last ayahs retain a small outer pad.
     """
     for group in _audio_groups(ayahs):
-        group[0]["playback_start_ms"] = max(0.0, group[0]["start_ms"] - AUDIO_PAD_MS)
+        direct = all(str(item.get("boundary_strategy", "")).startswith("canonical_") for item in group)
+        group[0]["playback_start_ms"] = (
+            float(group[0]["start_ms"])
+            if direct else max(0.0, group[0]["start_ms"] - AUDIO_PAD_MS)
+        )
         for current, following in zip(group, group[1:]):
             current_end = float(current["end_ms"])
             following_start = float(following["start_ms"])
@@ -92,7 +116,10 @@ def assign_contiguous_boundaries(ayahs: list[dict]) -> None:
             )
             current["playback_end_ms"] = boundary
             following["playback_start_ms"] = boundary
-        group[-1]["playback_end_ms"] = group[-1]["end_ms"] + AUDIO_PAD_MS
+        group[-1]["playback_end_ms"] = (
+            float(group[-1]["end_ms"])
+            if direct else group[-1]["end_ms"] + AUDIO_PAD_MS
+        )
 
 
 def assign_audio_offsets(ayahs: list[dict]) -> None:
@@ -183,6 +210,10 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--no-audio", action="store_true")
     parser.add_argument("--reuse-audio", action="store_true", help="reuse an existing generated QH MP3")
     parser.add_argument("--no-mushaf", action="store_true", help="useful for offline structural tests")
+    parser.add_argument(
+        "--allow-word-boundary-fallback", action="store_true",
+        help="use legacy word timestamps when verified direct ayah alignment is unavailable",
+    )
     parser.add_argument("--deck-name", default="Quran::Quarter-Hizb Memorization")
     args = parser.parse_args(argv)
     args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -190,6 +221,7 @@ def main(argv: list[str] | None = None) -> None:
     media_dir.mkdir(parents=True, exist_ok=True)
 
     cache: dict[int, list[dict] | None] = {}
+    boundary_cache: dict[int, dict[int, dict] | None] = {}
     model = build_model()
     deck = genanki.Deck(DECK_ID, args.deck_name)
     package_media: list[str] = []
@@ -200,11 +232,19 @@ def main(argv: list[str] | None = None) -> None:
         segments = qd.segments_for_qh(qh_id)
         for surah in {segment.surah_number for segment in segments}:
             cache.setdefault(surah, load_surah_words(surah))
+            boundary_cache.setdefault(surah, load_ayah_boundaries(surah))
         missing = [segment.surah_number for segment in segments if cache[segment.surah_number] is None]
         if missing:
             skipped.append((qh_id, sorted(set(missing))))
             continue
-        ayahs = group_ayahs(segments, cache)
+        missing_boundaries = [
+            segment.surah_number for segment in segments
+            if boundary_cache[segment.surah_number] is None
+        ]
+        if missing_boundaries and not args.allow_word_boundary_fallback:
+            skipped.append((qh_id, f"missing verified ayah alignment for Surahs {sorted(set(missing_boundaries))}"))
+            continue
+        ayahs = group_ayahs(segments, cache, boundary_cache)
         if not ayahs:
             skipped.append((qh_id, "no ayahs in range"))
             continue

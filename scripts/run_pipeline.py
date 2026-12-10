@@ -17,34 +17,37 @@ DEFAULT_BACKEND_DIR = Path(
     "hifth/backend/src/main/resources/static/data/surah"
 )
 # ── Pipeline ──────────────────────────────────────────────────────────────────
-def run_surah(surah_number: int, device: str, backend_dir: Path) -> bool:
+def run_surah(
+    surah_number: int, device: str, backend_dir: Path, strategy: str = "ayah"
+) -> bool:
     """
     Runs normalize → align → validate for a single Surah.
     On success copies the verified JSON to the backend resources directory.
     Returns True on success, False on any failure.
     """
-    steps = [
-        [
-            "python", "-m", "src.quran_alignment.normalize",
-            "--surah", str(surah_number)
-        ],
-        [
-            "python", "-m", "src.quran_alignment.align",
-            "--surah", str(surah_number),
-            "--device", device
-        ],
-        [
-            "python", "-m", "src.quran_alignment.validate",
-            "--surah", str(surah_number)
-        ],
-    ]
+    steps = [["python", "-m", "src.quran_alignment.normalize", "--surah", str(surah_number)]]
+    if strategy == "ayah":
+        steps.extend([
+            ["python", "-m", "src.quran_alignment.ayah_align", "--surah", str(surah_number), "--device", device],
+            ["python", "-m", "src.quran_alignment.ayah_validate", "--surah", str(surah_number)],
+        ])
+    elif strategy == "word":
+        steps.extend([
+            ["python", "-m", "src.quran_alignment.align", "--surah", str(surah_number), "--device", device],
+            ["python", "-m", "src.quran_alignment.validate", "--surah", str(surah_number)],
+        ])
+    else:
+        raise ValueError(f"unknown Quran alignment strategy: {strategy}")
     for step in steps:
         print(f"\n── {' '.join(step)}")
         result = subprocess.run(step)
         if result.returncode != 0:
             print(f"\n❌ Pipeline failed at: {' '.join(step)}")
             return False
-    # Copy verified output to backend static resources
+    if strategy == "ayah":
+        print(f"\n✅ Surah {surah_number} ayah alignment complete")
+        return True
+    # The legacy web player consumes word-level alignment resources.
     padded = str(surah_number).zfill(3)
     src    = Path("data/output/verified") / f"{padded}_aligned.json"
     dst    = backend_dir / f"{padded}_aligned.json"
@@ -81,6 +84,10 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Device to run alignment on. Default: cuda"
     )
     parser.add_argument(
+        "--strategy", choices=("ayah", "word"), default="ayah",
+        help="Alignment strategy. Default: ayah (direct canonical CTC alignment).",
+    )
+    parser.add_argument(
         "--backend-dir",
         type=Path,
         default=DEFAULT_BACKEND_DIR,
@@ -94,7 +101,7 @@ def main(argv: list[str] | None = None) -> None:
     if invalid:
         print(f"❌ Invalid Surah numbers: {invalid}. Must be between 1 and 114.")
         sys.exit(1)
-    print(f"Pipeline  : {len(surahs)} Surah(s) | device={args.device}")
+    print(f"Pipeline  : {len(surahs)} Surah(s) | device={args.device} | strategy={args.strategy}")
     print(f"Backend   : {args.backend_dir}")
     passed = []
     failed = []
@@ -102,7 +109,7 @@ def main(argv: list[str] | None = None) -> None:
         print(f"\n{'─' * 50}")
         print(f"Surah {surah}")
         print(f"{'─' * 50}")
-        if run_surah(surah, args.device, args.backend_dir):
+        if run_surah(surah, args.device, args.backend_dir, args.strategy):
             passed.append(surah)
         else:
             failed.append(surah)

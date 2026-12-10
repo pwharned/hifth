@@ -294,6 +294,9 @@ FRONT_TEMPLATE = """
           showListening(current);
         }
       });
+      audio.addEventListener('ended', function () {
+        if (phase === 'listen') beginRecitation();
+      });
     }
 
     function beginRecitation() {

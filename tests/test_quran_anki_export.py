@@ -103,6 +103,7 @@ class QuranAnkiPackageTests(unittest.TestCase):
                     "2",
                     "--no-audio",
                     "--no-mushaf",
+                    "--allow-word-boundary-fallback",
                     "--out",
                     str(output),
                 ],
@@ -160,6 +161,15 @@ class QuranAnkiPackageTests(unittest.TestCase):
         self.assertEqual(ayahs[1]["playback_end_ms"], 2_900)
         self.assertEqual(ayahs[2]["playback_start_ms"], 2_900)
 
+    def test_direct_ayah_boundaries_do_not_add_audio_outside_the_recording(self) -> None:
+        ayahs = [
+            {"surah": 1, "start_ms": 0, "end_ms": 1_000, "boundary_strategy": "canonical_ctc_ayah"},
+            {"surah": 1, "start_ms": 1_000, "end_ms": 2_000, "boundary_strategy": "canonical_ctc_ayah"},
+        ]
+        assign_contiguous_boundaries(ayahs)
+        self.assertEqual(ayahs[0]["playback_start_ms"], 0)
+        self.assertEqual(ayahs[-1]["playback_end_ms"], 2_000)
+
     def test_recitation_generator_reuses_existing_model_and_guid(self) -> None:
         try:
             import genanki  # noqa: F401
@@ -175,6 +185,7 @@ class QuranAnkiPackageTests(unittest.TestCase):
                     str(REPO_ROOT / "scripts" / "generate_recitation_cards.py"),
                     "--qh-start", "2", "--qh-end", "2", "--no-audio",
                     "--no-mushaf",
+                    "--allow-word-boundary-fallback",
                     "--out", str(output),
                 ],
                 cwd=REPO_ROOT,
