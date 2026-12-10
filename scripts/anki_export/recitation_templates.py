@@ -124,7 +124,7 @@ FRONT_TEMPLATE = """
   </div>
   <div class="recitation-text is-hidden"></div>
   <div class="mushaf-pages"></div>
-  <div class="recitation-help">During “Recite”, recall the hidden passage. Scrub back and replay an ayah to check it.</div>
+  <div class="recitation-help">Listen without visual prompting, then follow the revealed Mushaf passage during “Recite”.</div>
   <script type="application/json" class="recitation-data">{{WordsJson}}</script>
   <script type="application/json" class="recitation-mushaf">{{FullTextHtml}}</script>
   <script>
@@ -270,9 +270,9 @@ FRONT_TEMPLATE = """
       progressEl.textContent = 'New ayah ' + ayahs[currentIndex].number +
         ' · page ' + current.page;
       timerEl.textContent = formatTimer(current.audio_end_ms - current.audio_start_ms);
-      renderAyahs(current.start, current.through);
-      highlightMushaf(current.start, current.through, false, current.page);
-      textEl.classList.remove('is-hidden');
+      renderAyahs(current.start, current.start);
+      highlightMushaf(current.start, current.start, false, current.page);
+      textEl.classList.add('is-hidden');
     }
 
     function startRound(index) {
@@ -305,9 +305,9 @@ FRONT_TEMPLATE = """
       reciteEndsAt = Date.now() + current.recite_ms;
       phaseEl.textContent = 'Recite';
       root.classList.add('is-reciting');
-      renderAyahs(current.start, current.start);
-      highlightMushaf(current.start, current.start, true, current.page);
-      textEl.classList.add('is-hidden');
+      renderAyahs(current.start, current.through);
+      highlightMushaf(current.start, current.through, true, current.page);
+      textEl.classList.remove('is-hidden');
     }
 
     function completeOrAdvance() {

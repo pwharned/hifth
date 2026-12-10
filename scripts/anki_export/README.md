@@ -40,9 +40,9 @@ practice grows quadratically, start with a small `--qh-start/--qh-end` range.
 By default the card renders the complete canonical 15-line Mushaf pages containing
 the QH. Page metadata and QCF4 fonts are cached under `data/qcf4/`, and the needed
 fonts are embedded in the APKG for offline use. The page scales as a unit and does
-not reflow its lines. Covered ayahs are visible while listening; all Quran text
-is hidden during recall without moving its layout. `--no-mushaf` disables this
-renderer for offline structural testing.
+not reflow its lines. Quran text is hidden while listening and the cumulative
+page passage is revealed during the learner's recitation period. `--no-mushaf`
+disables this renderer for offline structural testing.
 
 The card includes an ayah scrubber with previous/next controls. Scrubbing does
 not play audio accidentally; **Play this ayah** starts the selected round. The
@@ -54,10 +54,9 @@ Verified ayah artifacts already cover the entire Surah contiguously: every end
 is the following ayah's start, the first segment begins at zero, and the final
 segment ends at the recording duration. The exporter preserves those boundaries.
 
-During **Listen**, the current ayah and previously covered target ayahs on its
-page are revealed in their fixed Mushaf positions. During **Recite**, every
-Quran glyph is hidden without collapsing the page layout. The learner can scrub
-back and replay any ayah to reveal and check that cumulative point again.
+During **Listen**, Quran glyphs are hidden without collapsing the page layout.
+During **Recite**, the current ayah and previously covered target ayahs on its
+page are revealed in their fixed Mushaf positions.
 
 Madinah Mushaf fonts and Quran text © King Fahd Glorious Quran Printing Complex
 (مجمع الملك فهد لطباعة المصحف الشريف). QCF4 packaging and page metadata are from

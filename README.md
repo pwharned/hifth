@@ -43,11 +43,11 @@ sections. Each card includes:
 The canonical card format treats each Mushaf page as a memorization block. A
 typical review proceeds as follows:
 
-1. Play the next new ayah while following it and the earlier covered ayahs in
-   their fixed Mushaf positions.
-2. When playback stops, the Quran text is hidden and the recall timer begins.
+1. Play the next new ayah while the Quran text remains hidden.
+2. When playback stops, the cumulative passage is revealed in its fixed Mushaf
+   position and the recitation timer begins.
 3. Recite from the first target ayah on that page through the newly learned
-   ayah.
+   ayah while following the displayed Mushaf text.
 4. If necessary, scrub back and replay an ayah to check the passage.
 5. Continue until the page block and Quarter-Hizb are complete.
 6. Let Anki schedule the next review.
