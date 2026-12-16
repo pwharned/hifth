@@ -147,6 +147,7 @@ FRONT_TEMPLATE = """
     var audio = root.querySelector('audio');
     var currentIndex = 0;
     var phase = 'idle';
+    var ayahPlaybackRequested = false;
     scrubber.max = Math.max(0, timeline.length - 1);
 
     function renderAyahs(start, end) {
@@ -280,14 +281,17 @@ FRONT_TEMPLATE = """
       showListening(current);
       if (audio) {
         audio.currentTime = current.audio_start_ms / 1000;
+        ayahPlaybackRequested = true;
         var result = audio.play();
-        if (result && result.catch) result.catch(function () {});
+        if (result && result.catch) result.catch(function () { ayahPlaybackRequested = false; });
       }
     }
 
     if (audio) {
       audio.addEventListener('play', function () {
-        if (phase !== 'listen' && phase !== 'full') {
+        if (ayahPlaybackRequested) {
+          ayahPlaybackRequested = false;
+        } else if (phase !== 'full') {
           phase = 'full';
           audio.currentTime = 0;
           phaseEl.textContent = 'Full Quarter-Hizb';
