@@ -147,7 +147,6 @@ FRONT_TEMPLATE = """
     var audio = root.querySelector('audio');
     var currentIndex = 0;
     var phase = 'idle';
-    var reciteEndsAt = 0;
     scrubber.max = Math.max(0, timeline.length - 1);
 
     function renderAyahs(start, end) {
@@ -288,38 +287,36 @@ FRONT_TEMPLATE = """
 
     if (audio) {
       audio.addEventListener('play', function () {
-        if (phase !== 'listen') {
-          var current = timeline[currentIndex];
-          audio.currentTime = current.audio_start_ms / 1000;
-          showListening(current);
+        if (phase !== 'listen' && phase !== 'full') {
+          phase = 'full';
+          audio.currentTime = 0;
+          phaseEl.textContent = 'Full Quarter-Hizb';
+          timerEl.textContent = '--:--';
+          progressEl.textContent = 'Playing uninterrupted';
+          root.classList.remove('is-reciting');
+          textEl.classList.add('is-hidden');
         }
       });
       audio.addEventListener('ended', function () {
-        if (phase === 'listen') beginRecitation();
+        if (phase === 'listen') {
+          beginRecitation();
+        } else if (phase === 'full') {
+          phase = 'idle';
+          phaseEl.textContent = 'Complete';
+          progressEl.textContent = 'Full Quarter-Hizb completed';
+        }
       });
     }
 
     function beginRecitation() {
       var current = timeline[currentIndex];
       phase = 'recite';
-      reciteEndsAt = Date.now() + current.recite_ms;
       phaseEl.textContent = 'Recite';
+      timerEl.textContent = 'No time limit';
       root.classList.add('is-reciting');
       renderAyahs(current.start, current.through);
       highlightMushaf(current.start, current.through, true, current.page);
       textEl.classList.remove('is-hidden');
-    }
-
-    function completeOrAdvance() {
-      if (currentIndex + 1 < timeline.length) {
-        startRound(currentIndex + 1);
-      } else {
-        phase = 'complete';
-        phaseEl.textContent = 'Complete';
-        timerEl.textContent = '00:00';
-        progressEl.textContent = ayahs.length + ' ayahs completed';
-        root.classList.remove('is-reciting');
-      }
     }
 
     function update() {
@@ -331,10 +328,6 @@ FRONT_TEMPLATE = """
           audio.pause();
           beginRecitation();
         }
-      } else if (phase === 'recite') {
-        var reciteRemaining = reciteEndsAt - Date.now();
-        timerEl.textContent = formatTimer(reciteRemaining);
-        if (reciteRemaining <= 0) completeOrAdvance();
       }
       window.setTimeout(update, 100);
     }
