@@ -35,6 +35,18 @@ def _parser() -> argparse.ArgumentParser:
     text.add_argument("--cache", type=Path)
     text.add_argument("--delay", type=float, default=0.25)
 
+    islands = commands.add_parser(
+        "islands", help="translate English islands into productive sentence subdecks"
+    )
+    islands.add_argument("path", type=Path, help="an island .txt file or directory of .txt files")
+    islands.add_argument("--language", required=True, help="target language for translation and audio")
+    islands.add_argument("--source-language", default="en")
+    islands.add_argument("--deck", required=True, help="parent deck; each island becomes a subdeck")
+    islands.add_argument("--audio", choices=("google", "microsoft"), default="google")
+    islands.add_argument("--voice")
+    islands.add_argument("--cache", type=Path, help="cache directory")
+    islands.add_argument("--delay", type=float, default=0.25)
+
     classical = commands.add_parser("classical", help="classical corpus card workflows")
     classical_commands = classical.add_subparsers(dest="classical_command", required=True)
     migrate = classical_commands.add_parser("migrate")
@@ -118,6 +130,21 @@ def main(argv: Sequence[str] | None = None) -> None:
             cache=args.cache,
             delay=args.delay,
         ).apply()
+        print(json.dumps(result))
+        return
+    if args.command == "islands":
+        from .islands import generate_island_cards
+
+        result = generate_island_cards(
+            args.path,
+            language=args.language,
+            source_language=args.source_language,
+            deck=args.deck,
+            audio_provider=args.audio,
+            microsoft_voice=args.voice,
+            cache_root=args.cache,
+            delay=args.delay,
+        )
         print(json.dumps(result))
         return
 

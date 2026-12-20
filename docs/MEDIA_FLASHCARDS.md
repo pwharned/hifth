@@ -76,3 +76,25 @@ Paragraphs are split on Unicode sentence punctuation. Nothing is filtered:
 unpunctuated headings and fragments remain cards. Cards contain a zero-padded
 position field and are inserted in source order. Translation and audio are
 cached, and stable sentence IDs make reruns safe.
+
+## Productive language islands
+
+Put each English island in a separate `.txt` file. A file may contain one
+connected paragraph or one sentence per line. Generate one target-language
+subdeck per file:
+
+```bash
+uv run flashcards islands islands/vietnamese \
+  --language vi --deck "Vietnamese::Islands"
+```
+
+Files are sorted by filename and become numbered subdecks. For example,
+`01_work.txt` and `02_travel.txt` become `001 work` and `002 travel`. Each card
+asks with the English sentence on the front. The back reveals the complete
+target-language translation and plays its audio. These are ordinary Basic
+cards, not cloze cards. Translation, speech, and stable note identities are
+cached just like the other batch workflows.
+
+To keep due reviews grouped by island, study the parent deck and set its
+**Review sort order** to **Deck, then due date**. For initial source order, use
+**New card gather order: Deck** and **New card sort order: Order gathered**.

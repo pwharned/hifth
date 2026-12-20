@@ -1,0 +1,9 @@
+I work on software projects in my spare time.
+One of my projects creates flashcards for language learning.
+It can extract sentences from text, subtitles, audio, and video.
+It translates the sentences and generates audio automatically.
+The finished cards are imported into Anki for review.
+I am currently adding support for groups of related sentences.
+Each group focuses on one conversation topic or situation.
+I hope this will make the cards more useful for real conversations.
+What kind of projects are you working on at the moment?
