@@ -18,23 +18,31 @@ DEFAULT_BACKEND_DIR = Path(
 )
 # ── Pipeline ──────────────────────────────────────────────────────────────────
 def run_surah(
-    surah_number: int, device: str, backend_dir: Path, strategy: str = "ayah"
+    surah_number: int,
+    device: str,
+    backend_dir: Path,
+    strategy: str = "ayah",
+    raw_audio_dir: Path = Path("data/raw_audio"),
 ) -> bool:
     """
     Runs normalize → align → validate for a single Surah.
     On success copies the verified JSON to the backend resources directory.
     Returns True on success, False on any failure.
     """
-    steps = [["python", "-m", "src.quran_alignment.normalize", "--surah", str(surah_number)]]
+    python = sys.executable
+    steps = [[
+        python, "-m", "src.quran_alignment.normalize", "--surah", str(surah_number),
+        "--raw-dir", str(raw_audio_dir),
+    ]]
     if strategy == "ayah":
         steps.extend([
-            ["python", "-m", "src.quran_alignment.ayah_align", "--surah", str(surah_number), "--device", device],
-            ["python", "-m", "src.quran_alignment.ayah_validate", "--surah", str(surah_number)],
+            [python, "-m", "src.quran_alignment.ayah_align", "--surah", str(surah_number), "--device", device],
+            [python, "-m", "src.quran_alignment.ayah_validate", "--surah", str(surah_number)],
         ])
     elif strategy == "word":
         steps.extend([
-            ["python", "-m", "src.quran_alignment.align", "--surah", str(surah_number), "--device", device],
-            ["python", "-m", "src.quran_alignment.validate", "--surah", str(surah_number)],
+            [python, "-m", "src.quran_alignment.align", "--surah", str(surah_number), "--device", device],
+            [python, "-m", "src.quran_alignment.validate", "--surah", str(surah_number)],
         ])
     else:
         raise ValueError(f"unknown Quran alignment strategy: {strategy}")

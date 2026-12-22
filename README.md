@@ -171,6 +171,32 @@ Change `003` and the URL for another Surah. The output basename must be the
 zero-padded Surah number so the pipeline can locate it. Only download audio
 that you are authorized to use.
 
+#### End-to-end YouTube CSV batch
+
+To download and process multiple Surahs in one command, create a CSV with one
+YouTube URL per Surah:
+
+```csv
+surah,youtube_url
+1,https://www.youtube.com/watch?v=VIDEO_ID_FOR_SURAH_1
+2,https://www.youtube.com/watch?v=VIDEO_ID_FOR_SURAH_2
+```
+
+An editable example is available at
+[`docs/quran-youtube-example.csv`](docs/quran-youtube-example.csv). Run:
+
+```bash
+scripts/run_youtube_csv.sh my-surahs.csv --device cuda
+```
+
+The batch validates the complete CSV before doing any work, extracts each audio
+file to `data/raw_audio/<NNN>.mp3`, normalizes it, runs canonical ayah alignment
+and validation, and exports one combined `data/output/anki/quran_quarter_hizb.apkg`.
+Existing raw MP3s are reused by default; use `--force-download` to replace them.
+Use `--no-deck` to download and align without building the Anki package. The
+command requires `yt-dlp` and `ffmpeg` on `PATH` and only authorized recordings
+should be downloaded.
+
 The aligner downloads canonical Uthmani text from Quran.com when it is missing
 and caches it at `data/text/<NNN>_uthmani.json`; it does not need to be
 predownloaded. Existing cache files are reused.
