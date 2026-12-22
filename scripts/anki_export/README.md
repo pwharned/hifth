@@ -46,11 +46,12 @@ disables this renderer for offline structural testing.
 
 The card includes an ayah scrubber with previous/next controls. Scrubbing does
 not play audio accidentally; **Play this ayah** plays only the selected ayah,
-then leaves the cumulative passage visible for untimed practice. The native
-audio control plays the complete QH without interruption. The APKG contains one
-ordinary QH audio clip, and card JavaScript seeks to each ayah boundary when the
-ayah button is used. It does not bake repetition or silence into specialized
-audio files.
+while **Play page through this ayah** plays continuously from the first target
+ayah on that Mushaf page through the selection. Both leave the cumulative
+passage visible for untimed practice afterward. The native audio control plays
+the complete QH without interruption. The APKG contains one ordinary QH audio
+clip, and card JavaScript seeks to the needed ayah boundaries. It does not bake
+repetition or silence into specialized audio files.
 
 Verified ayah artifacts already cover the entire Surah contiguously: every end
 is the following ayah's start, the first segment begins at zero, and the final

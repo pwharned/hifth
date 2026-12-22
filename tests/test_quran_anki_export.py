@@ -14,6 +14,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 from anki_export import quran_data as qd  # noqa: E402
+from anki_export.recitation_templates import FRONT_TEMPLATE  # noqa: E402
 from generate_recitation_cards import assign_contiguous_boundaries, build_timeline  # noqa: E402
 
 
@@ -83,6 +84,11 @@ class QuranDataContextTests(unittest.TestCase):
 
 
 class QuranAnkiPackageTests(unittest.TestCase):
+    def test_template_supports_cumulative_page_playback(self) -> None:
+        self.assertIn("Play page through this ayah", FRONT_TEMPLATE)
+        self.assertIn("timeline[current.start]", FRONT_TEMPLATE)
+        self.assertIn("startRound(parseInt(scrubber.value, 10), true)", FRONT_TEMPLATE)
+
     def test_generator_packages_context_under_existing_guid(self) -> None:
         try:
             import genanki  # noqa: F401

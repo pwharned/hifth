@@ -121,6 +121,7 @@ FRONT_TEMPLATE = """
     </label>
     <button type="button" class="recitation-next">&#9654;</button>
     <button type="button" class="recitation-start-button">Play this ayah</button>
+    <button type="button" class="recitation-page-button">Play page through this ayah</button>
   </div>
   <div class="recitation-text is-hidden"></div>
   <div class="mushaf-pages"></div>
@@ -142,12 +143,14 @@ FRONT_TEMPLATE = """
     var scrubber = root.querySelector('.recitation-start');
     var scrubLabel = root.querySelector('.recitation-scrub-label');
     var startButton = root.querySelector('.recitation-start-button');
+    var pageButton = root.querySelector('.recitation-page-button');
     var previousButton = root.querySelector('.recitation-previous');
     var nextButton = root.querySelector('.recitation-next');
     var audio = root.querySelector('audio');
     var currentIndex = 0;
     var phase = 'idle';
     var ayahPlaybackRequested = false;
+    var playbackEndMs = 0;
     scrubber.max = Math.max(0, timeline.length - 1);
 
     function renderAyahs(start, end) {
@@ -264,23 +267,28 @@ FRONT_TEMPLATE = """
       textEl.classList.add('is-hidden');
     }
 
-    function showListening(current) {
+    function showListening(current, pagePlayback) {
+      var first = pagePlayback ? timeline[current.start] : current;
       phase = 'listen';
       phaseEl.textContent = 'Listen';
-      progressEl.textContent = 'New ayah ' + ayahs[currentIndex].number +
-        ' · page ' + current.page;
-      timerEl.textContent = formatTimer(current.audio_end_ms - current.audio_start_ms);
+      progressEl.textContent = pagePlayback
+        ? 'Page ' + current.page + ' · ayahs ' + ayahs[current.start].number + '–' +
+          ayahs[current.through - 1].number
+        : 'New ayah ' + ayahs[currentIndex].number + ' · page ' + current.page;
+      playbackEndMs = current.audio_end_ms;
+      timerEl.textContent = formatTimer(playbackEndMs - first.audio_start_ms);
       renderAyahs(current.start, current.start);
       highlightMushaf(current.start, current.start, false, current.page);
       textEl.classList.add('is-hidden');
+      return first.audio_start_ms;
     }
 
-    function startRound(index) {
+    function startRound(index, pagePlayback) {
       showReady(index);
       var current = timeline[currentIndex];
-      showListening(current);
+      var playbackStartMs = showListening(current, pagePlayback);
       if (audio) {
-        audio.currentTime = current.audio_start_ms / 1000;
+        audio.currentTime = playbackStartMs / 1000;
         ayahPlaybackRequested = true;
         var result = audio.play();
         if (result && result.catch) result.catch(function () { ayahPlaybackRequested = false; });
@@ -326,7 +334,7 @@ FRONT_TEMPLATE = """
     function update() {
       var current = timeline[currentIndex];
       if (phase === 'listen' && audio) {
-        var remaining = current.audio_end_ms - (audio.currentTime * 1000);
+        var remaining = playbackEndMs - (audio.currentTime * 1000);
         timerEl.textContent = formatTimer(remaining);
         if (remaining <= 40) {
           audio.pause();
@@ -337,7 +345,8 @@ FRONT_TEMPLATE = """
     }
 
     scrubber.addEventListener('input', function () { showReady(parseInt(scrubber.value, 10)); });
-    startButton.addEventListener('click', function () { startRound(parseInt(scrubber.value, 10)); });
+    startButton.addEventListener('click', function () { startRound(parseInt(scrubber.value, 10), false); });
+    pageButton.addEventListener('click', function () { startRound(parseInt(scrubber.value, 10), true); });
     previousButton.addEventListener('click', function () { showReady(currentIndex - 1); });
     nextButton.addEventListener('click', function () { showReady(currentIndex + 1); });
     renderMushaf();

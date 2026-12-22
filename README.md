@@ -35,7 +35,7 @@ sections. Each card includes:
 - Exact 15-line Madinah Mushaf pages with canonical word positioning
 - Ayah-level audio clipped directly from your chosen recording
 - Page-based cumulative recall periods with a visible countdown
-- An ayah scrubber for replaying or resuming an interrupted session
+- An ayah scrubber with single-ayah and cumulative page playback
 - Anki scheduling that brings difficult passages back more often
 
 ![Quarter-Hizb recitation card showing the Madinah Mushaf page, timer, audio player, and ayah scrubber](docs/images/quarter-hizb-recitation-card.png)
