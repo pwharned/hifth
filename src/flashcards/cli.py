@@ -102,9 +102,9 @@ def main(argv: Sequence[str] | None = None) -> None:
         return
     if args.command == "classical":
         if args.classical_command in {"authors", "works"}:
-            from .cts import CtsRepository
+            from .cts_repository import CtsRepositoryConfig, PerseusCtsRepository
 
-            repository = CtsRepository()
+            repository = PerseusCtsRepository(CtsRepositoryConfig())
             if args.classical_command == "authors":
                 print(json.dumps([
                     {"slug": author_slug, "author": author}
@@ -115,21 +115,33 @@ def main(argv: Sequence[str] | None = None) -> None:
                     {
                         "author": item.author, "work": item.work, "work_slug": item.work_slug,
                         "language": item.language, "edition": item.edition,
-                        "edition_urn": item.edition_urn,
+                        "edition_urn": str(item.edition_urn),
                         "citation_scheme": item.citation_scheme,
                     }
                     for item in repository.works(args.author, args.refresh)
                 ], ensure_ascii=False))
             return
         if args.classical_command == "text":
-            from .classical_text import generate_from_cts
+            import time
+
+            from .adapters import AnkiConnect, GoogleTranslate
+            from .classical_text import generate_cts_cards
+            from .cts import EditionUrn, PassageReference
+            from .cts_repository import CtsRepositoryConfig, PerseusCtsRepository
+            from .text import MmsTTS
 
             if not args.urn and not (args.author and args.work):
                 parser.error("classical text requires --urn or both --author and --work")
-            print(json.dumps(generate_from_cts(
-                urn=args.urn, author=args.author, work=args.work, passage=args.passage,
-                deck=args.deck, translate_to=args.translate_to, cache_path=args.cache,
-                refresh=args.refresh,
+            repository = PerseusCtsRepository(CtsRepositoryConfig())
+            edition = (
+                repository.edition(EditionUrn(args.urn), args.refresh)
+                if args.urn else repository.resolve(args.author, args.work, args.refresh)
+            )
+            passages = repository.passage(edition.edition_urn, PassageReference(args.passage))
+            print(json.dumps(generate_cts_cards(
+                edition, passages, deck=args.deck, translate_to=args.translate_to,
+                cache_path=args.cache, anki=AnkiConnect(), translator=GoogleTranslate(),
+                synthesizer=MmsTTS(), sleep=time.sleep,
             )))
             return
         from .recipes.classical import ClassicalMigration

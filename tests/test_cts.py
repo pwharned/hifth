@@ -3,7 +3,8 @@ from __future__ import annotations
 from pathlib import Path
 
 from flashcards.classical_text import generate_cts_cards
-from flashcards.cts import CtsEdition, CtsPassage, CtsRepository
+from flashcards.cts import CtsEdition, CtsPassage, EditionUrn, PassageReference, PassageUrn, WorkUrn
+from flashcards.cts_repository import CtsRepositoryConfig, PerseusCtsRepository
 
 
 CAPABILITIES = b'''<?xml version="1.0"?>
@@ -31,7 +32,7 @@ REFERENCES = b'''<GetValidReff xmlns="http://chs.harvard.edu/xmlns/cts3/ti"><rep
 </reff></reply></GetValidReff>'''
 
 
-class FakeRepository(CtsRepository):
+class FakeRepository(PerseusCtsRepository):
     def _request(self, request: str, **parameters: str) -> bytes:
         if request == "GetCapabilities":
             return CAPABILITIES
@@ -70,30 +71,55 @@ class FakeSynthesizer:
 
 
 def test_inventory_resolves_friendly_names_and_preserves_urns(tmp_path: Path) -> None:
-    repository = FakeRepository(cache=tmp_path / "capabilities.xml")
+    repository = FakeRepository(CtsRepositoryConfig(cache=tmp_path / "capabilities.xml"))
     assert repository.authors() == (("homer", "Homer"),)
     edition = repository.resolve("Homer", "Iliad")
-    assert edition.edition_urn == "urn:cts:greekLit:tlg0012.tlg001.perseus-grc1"
+    assert str(edition.edition_urn) == "urn:cts:greekLit:tlg0012.tlg001.perseus-grc1"
     assert edition.citation_scheme == ("book", "line")
-    assert [item.reference for item in repository.passage(edition.edition_urn, "1.1-1.2")] == [
+    assert [str(item.reference) for item in repository.passage(
+        edition.edition_urn, PassageReference("1.1-1.2")
+    )] == [
         "1.1", "1.2"
     ]
+
+
+def test_semantic_identifiers_reject_malformed_boundary_input() -> None:
+    for value_type, invalid in (
+        (WorkUrn, ""),
+        (WorkUrn, "urn:cts:greekLit:tlg0012.tlg001.perseus-grc1"),
+        (EditionUrn, "urn:cts:greekLit:tlg0012.tlg001"),
+        (PassageUrn, "urn:cts:greekLit:tlg0012.tlg001.perseus-grc1"),
+    ):
+        try:
+            value_type(invalid)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError(f"accepted malformed CTS URN: {invalid!r}")
+    try:
+        PassageReference("1.1:bad")
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("accepted malformed passage reference")
 
 
 def test_cts_cards_include_citation_source_and_stable_urn(tmp_path: Path) -> None:
     edition = CtsEdition(
         "Homer", "homer", "Iliad", "iliad", "grc",
-        "urn:cts:greekLit:tlg0012.tlg001",
-        "urn:cts:greekLit:tlg0012.tlg001.perseus-grc1",
+        WorkUrn("urn:cts:greekLit:tlg0012.tlg001"),
+        EditionUrn("urn:cts:greekLit:tlg0012.tlg001.perseus-grc1"),
         "Iliad", "Monro and Allen", ("book", "line"),
     )
     passage = CtsPassage(
-        "1.1", "mu=nin a)/eide qea/", f"{edition.edition_urn}:1.1"
+        PassageReference("1.1"), "mu=nin a)/eide qea/",
+        PassageUrn(f"{edition.edition_urn}:1.1"),
     )
     anki = FakeAnki()
     result = generate_cts_cards(
         edition, (passage,), deck="Greek::Homer", cache_path=tmp_path / "cards.json",
         delay=0, anki=anki, translator=FakeTranslator(), synthesizer=FakeSynthesizer(),
+        sleep=lambda _delay: None,
     )
     assert result == {"passages": 1, "created": 1, "updated": 0}
     note = next(params["note"] for action, params in anki.calls if action == "addNote")
