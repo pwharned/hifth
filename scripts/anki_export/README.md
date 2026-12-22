@@ -72,6 +72,10 @@ During **Listen**, Quran glyphs are hidden without collapsing the page layout.
 During **Recite**, the current ayah and previously covered target ayahs on its
 page are revealed in their fixed Mushaf positions.
 
+Pausing any active playback with the native audio control temporarily reveals
+the cumulative passage through the tracked ayah. Resuming hides it again.
+Internal pauses used for boundaries and repeat loops do not trigger this reveal.
+
 Madinah Mushaf fonts and Quran text © King Fahd Glorious Quran Printing Complex
 (مجمع الملك فهد لطباعة المصحف الشريف). QCF4 packaging and page metadata are from
 [`quran-qcf4`](https://github.com/MohamadHajjRabee/quran-qcf4); calligraphy is by

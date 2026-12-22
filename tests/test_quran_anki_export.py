@@ -103,6 +103,12 @@ class QuranAnkiPackageTests(unittest.TestCase):
         self.assertIn("Press the audio player to continue full playback", FRONT_TEMPLATE)
         self.assertIn("scrubber.value = currentIndex", FRONT_TEMPLATE)
 
+    def test_native_pause_reveals_mushaf_and_resume_hides_it(self) -> None:
+        self.assertIn("audio.addEventListener('pause'", FRONT_TEMPLATE)
+        self.assertIn("revealPausedPassage()", FRONT_TEMPLATE)
+        self.assertIn("suppressPauseReveal", FRONT_TEMPLATE)
+        self.assertIn("textEl.classList.add('is-hidden')", FRONT_TEMPLATE)
+
     def test_generator_packages_context_under_existing_guid(self) -> None:
         try:
             import genanki  # noqa: F401

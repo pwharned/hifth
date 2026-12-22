@@ -160,6 +160,8 @@ FRONT_TEMPLATE = """
     var repeatMode = null;
     var repeatRemaining = 0;
     var REPEAT_PASSES = 7;
+    var pagePlaybackActive = false;
+    var suppressPauseReveal = false;
     scrubber.max = Math.max(0, timeline.length - 1);
 
     function renderAyahs(start, end) {
@@ -274,6 +276,23 @@ FRONT_TEMPLATE = """
       updateRepeatButtons();
     }
 
+    function pauseWithoutReveal() {
+      if (!audio) return;
+      suppressPauseReveal = true;
+      audio.pause();
+      window.setTimeout(function () { suppressPauseReveal = false; }, 100);
+    }
+
+    function revealPausedPassage() {
+      var current = timeline[currentIndex];
+      phaseEl.textContent = 'Paused';
+      progressEl.textContent = 'Ayahs ' + ayahs[current.start].number + '–' +
+        ayahs[current.through - 1].number + ' · page ' + current.page;
+      renderAyahs(current.start, current.through);
+      highlightMushaf(current.start, current.through, true, current.page);
+      textEl.classList.remove('is-hidden');
+    }
+
     function showReady(index) {
       cancelRepeat();
       currentIndex = Math.max(0, Math.min(timeline.length - 1, index));
@@ -281,7 +300,7 @@ FRONT_TEMPLATE = """
       scrubber.value = currentIndex;
       scrubLabel.textContent = ayahs[currentIndex].number + ' · page ' + current.page;
       phase = 'idle';
-      if (audio) audio.pause();
+      pauseWithoutReveal();
       phaseEl.textContent = 'Ready';
       timerEl.textContent = '--:--';
       progressEl.textContent = 'Play ayah ' + ayahs[currentIndex].number +
@@ -294,6 +313,7 @@ FRONT_TEMPLATE = """
     }
 
     function showListening(current, pagePlayback) {
+      pagePlaybackActive = pagePlayback;
       var first = pagePlayback ? timeline[current.start] : current;
       phase = 'listen';
       phaseEl.textContent = 'Listen';
@@ -349,7 +369,7 @@ FRONT_TEMPLATE = """
     }
 
     function finishListening() {
-      if (audio) audio.pause();
+      pauseWithoutReveal();
       if (phase === 'replay-from-full') {
         if (currentIndex + 1 < timeline.length) {
           currentIndex += 1;
@@ -382,6 +402,12 @@ FRONT_TEMPLATE = """
     }
 
     if (audio) {
+      audio.addEventListener('pause', function () {
+        if (!suppressPauseReveal &&
+            (phase === 'full' || phase === 'listen' || phase === 'replay-from-full')) {
+          revealPausedPassage();
+        }
+      });
       audio.addEventListener('play', function () {
         if (ayahPlaybackRequested) {
           ayahPlaybackRequested = false;
@@ -390,6 +416,19 @@ FRONT_TEMPLATE = """
           phaseEl.textContent = 'Full Quarter-Hizb';
           timerEl.textContent = '--:--';
           progressEl.textContent = 'Playing uninterrupted';
+          var resumed = timeline[currentIndex];
+          renderAyahs(resumed.start, resumed.start);
+          highlightMushaf(resumed.start, resumed.start, false, resumed.page);
+          textEl.classList.add('is-hidden');
+        } else if (phase === 'full') {
+          phaseEl.textContent = 'Full Quarter-Hizb';
+          progressEl.textContent = 'Playing uninterrupted';
+          var fullCurrent = timeline[currentIndex];
+          renderAyahs(fullCurrent.start, fullCurrent.start);
+          highlightMushaf(fullCurrent.start, fullCurrent.start, false, fullCurrent.page);
+          textEl.classList.add('is-hidden');
+        } else if (phase === 'listen' || phase === 'replay-from-full') {
+          showListening(timeline[currentIndex], pagePlaybackActive);
         } else if (phase !== 'full') {
           cancelRepeat();
           phase = 'full';

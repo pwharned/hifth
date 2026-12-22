@@ -80,6 +80,7 @@ The tracked ayah can be replayed in place; playback then pauses at the next ayah
 until the learner resumes with the audio control.
 
 Text is hidden during listening and revealed during the learner's recitation.
+Pausing playback also reveals the cumulative passage; resuming hides it again.
 Existing Quarter-Hizb notes retain their review history when regenerated.
 
 ![Quarter-Hizb recitation card showing the Madinah Mushaf page, audio controls, and ayah scrubber](docs/images/quarter-hizb-recitation-card.png)
