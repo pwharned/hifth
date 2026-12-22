@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from scripts.youtube_csv_pipeline import YoutubeSurah, read_manifest, run_batch
+from scripts.quran_pipeline import YoutubeSurah, read_manifest, run_batch
 
 
 def test_manifest_accepts_canonical_headers_and_quoted_urls(tmp_path: Path) -> None:
@@ -32,7 +32,7 @@ def test_manifest_is_fully_validated_before_work_begins(tmp_path: Path) -> None:
 def test_batch_downloads_aligns_then_exports_once(monkeypatch, tmp_path: Path) -> None:
     events = []
     monkeypatch.setattr(
-        "scripts.youtube_csv_pipeline.download_audio",
+        "scripts.quran_pipeline.download_audio",
         lambda entry, raw_dir, force: events.append(("download", entry.surah, force)) or raw_dir / "x.mp3",
     )
     monkeypatch.setattr(

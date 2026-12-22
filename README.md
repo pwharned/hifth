@@ -1,180 +1,80 @@
-# Hifth language-learning tools
+# Hifth flashcard workflows
 
-This repository contains several independent audio and flashcard workflows:
+This repository contains several focused tools for turning audio, text, and
+corpora into repeatable Anki study material. Choose the workflow that matches
+what you want to learn.
 
-1. **General media flashcards** turn subtitled or transcribed audio/video in
-   any supported language into reviewed Anki cloze cards.
-2. **Quran alignment and Anki export** align a chosen reciter with Uthmani text
-   and produce Quarter-Hizb memorization cards.
-3. **Classical Greek and Latin migration** replaces vocabulary notes with
-   attested corpus examples, audio, translations, and citations.
-4. **Legacy Hifth application** is the original Quran study web application.
+| Goal | Command or guide |
+|---|---|
+| Memorize Quran with a chosen reciter and the Madinah Mushaf | [`scripts/run_quran_pipeline.sh`](#quran-memorization) |
+| Make cards from subtitles, films, or recordings | [`flashcards subtitles` / `flashcards media`](#subtitles-and-media) |
+| Build productive speaking “islands” | [`flashcards islands`](#productive-language-islands) |
+| Turn a book or text into ordered sentence cards | [`flashcards text`](#books-and-plain-text) |
+| Replace Greek/Latin vocabulary cards with attested examples | [`flashcards classical`](#classical-greek-and-latin) |
 
-See the [documentation index](docs/README.md) to choose a workflow. The most
-common entry points are the [media flashcard guide](docs/MEDIA_FLASHCARDS.md),
-the Quran workflow below, and the
-[classical cloze guide](scripts/classical_cloze/README.md).
+## Common requirements
 
-## Quran memorization with your preferred reciter
+- Python 3.11 or newer
+- `ffmpeg` on `PATH` for audio processing
+- Anki Desktop and
+  [AnkiConnect](https://ankiweb.net/shared/info/2055492159) for workflows that
+  publish directly to Anki
 
-Many Quran-learning applications offer only a fixed collection of recordings.
-Those recordings may become outdated, vary in quality, or omit the particular
-reciter a learner follows. This project takes a different approach: you provide
-the recitation. If you have an audio recording from YouTube or another source
-you are authorized to use, the project can align it with the Uthmani Quran text
-and turn it into audio-backed Anki flashcards.
-
-Memorization is closely connected to repeated listening. Using a familiar
-reciter can reinforce pronunciation, rhythm, pauses, and transitions between
-ayahs. It also lets you use the same recitation for listening practice and
-scheduled recall.
-
-The generated deck divides the Quran into its 240 traditional Quarter-Hizb
-sections. Each card includes:
-
-- Exact 15-line Madinah Mushaf pages with canonical word positioning
-- Ayah-level audio clipped directly from your chosen recording
-- Page-based cumulative recall periods with a visible countdown
-- An ayah scrubber with single-ayah and cumulative page playback
-- Anki scheduling that brings difficult passages back more often
-
-![Quarter-Hizb recitation card showing the Madinah Mushaf page, timer, audio player, and ayah scrubber](docs/images/quarter-hizb-recitation-card.png)
-
-The canonical card format treats each Mushaf page as a memorization block. A
-typical review proceeds as follows:
-
-1. Play the next new ayah while the Quran text remains hidden.
-2. When playback stops, the cumulative passage is revealed in its fixed Mushaf
-   position and the recitation timer begins.
-3. Recite from the first target ayah on that page through the newly learned
-   ayah while following the displayed Mushaf text.
-4. If necessary, scrub back and replay an ayah to check the passage.
-5. Continue until the page block and Quarter-Hizb are complete.
-6. Let Anki schedule the next review.
-
-The page-based blocks preserve the spatial memory of the printed Mushaf while
-the increasing recall period practises transitions between ayahs. You can begin
-with only the Surahs you are studying and add more later without losing existing
-Anki review history.
-
-At a high level, the project takes your Surah audio, obtains the corresponding
-Uthmani text, matches each word to its position in the recording, and packages
-the aligned text and audio as Anki cards. See
-[Generating alignment data](#generating-alignment-data-for-the-entire-quran)
-when you are ready to create a deck.
-
-These cards are study aids, not replacements for a qualified teacher. A teacher
-remains important for correcting pronunciation, tajwid, and memorization errors
-that automated tools cannot reliably detect.
-
-## General-purpose media flashcards
-
-The repository contains a batch-first language-learning card engine. It can
-parse subtitle files, extract embedded subtitles, use local speech recognition,
-translate complete cues, generate audio, and publish cards through AnkiConnect.
-Anki remains the card editor and review store.
-
-Media can use external subtitles, an embedded source-language text track, or
-local speech recognition when neither is available:
+Install the repository in editable mode, adding only the extras needed by the
+workflow you use:
 
 ```bash
-python -m pip install -e ".[asr]"
-
-# Explicit one-time ASR model download. Imports never download model weights.
-flashcards-prepare-asr --model medium
-
-# Translate, synthesize and publish a complete subtitle batch
-flashcards subtitles movie.vi.srt --deck "Vietnamese::Movies" \
-  --language vi --translate-to en
-
-# Extract embedded Vietnamese subtitles when available, otherwise local ASR
-flashcards media movie.mkv \
-  --language vi --asr-model medium --out projects/movie.json
-
-# Audio-only input follows the same ASR fallback
-flashcards media podcast.mp3 \
-  --language vi --asr-model medium --out projects/podcast.json
-```
-
-Batch generation is deterministic and cache-backed, so interrupted runs can be
-resumed and existing cards updated. Generate broadly, then delete or edit cards
-in Anki. See the [media flashcard guide](docs/MEDIA_FLASHCARDS.md) and
-[`src/flashcards/README.md`](src/flashcards/README.md).
-
-## Project structure
-
-```
-src/flashcards/       - Python media/subtitle/ASR artifact generator
-src/quran_alignment/ - Python alignment pipeline (normalize → align → validate)
-scripts/             - pipeline runner + Anki deck generator
-  classical_cloze/   - Greek and Latin corpus migration and translation tools
-tests/               - Python artifact/alignment tests
-docs/                - workflow-oriented user documentation
-data/
-  raw_audio/         - source MP3s per Surah (001.mp3 ... 114.mp3)
-  text/              - cached Uthmani text per Surah
-  processed_audio/   - normalized 16kHz mono WAVs (pipeline output)
-  output/
-    ayah_aligned/    - direct canonical ayah alignment output (pre-QA)
-    ayah_verified/   - QA-passed ayah boundaries used by Anki cards
-    aligned/         - optional repetition-aware word alignment output
-    verified/        - QA-passed word data used by the legacy web player
-    anki/            - generated .apkg deck output
-
-hifth/                    - legacy Quran memorization app with its own SBT build
-  shared/                 - Quran domain and typed WebSocket messages
-  backend/                - legacy SRS backend and static asset server
-  frontend/               - legacy Laminar memorization player
-  static/                 - generated legacy Scala.js output
-```
-
-## Generating alignment data for the entire Quran
-
-The canonical alignment pipeline directly force-aligns small ordered blocks of
-known ayah text with a Quran-recitation CTC acoustic model. It does not
-transcribe the recitation first. Adjacent blocks overlap by one ayah for context,
-and the resulting starts define one contiguous interval per ayah for playback.
-
-The separate repetition-aware word strategy remains available for applications
-that need word highlighting. It deliberately transcribes first because a reciter
-may repeat words within an ayah.
-
-### 1. Environment
-
-```bash
-conda env create -f environment.yml
-conda activate quran
 python -m pip install -e .
+
+# Examples of optional capabilities
+python -m pip install -e ".[quran,anki]"
+python -m pip install -e ".[asr]"
+python -m pip install -e ".[classical]"
+python -m pip install -e ".[microsoft]"
 ```
 
-Requires `ffmpeg` on PATH for normalization and Anki audio export. A CUDA GPU is
-recommended for CTC acoustic-model inference; `--device cpu` also works.
+`uv run --extra <name>` can be used instead of installing an extra permanently.
 
-### 2. Inputs
+---
 
-Place the recitation audio before running the pipeline:
+## Quran memorization
 
-- `data/raw_audio/<NNN>.mp3` — one recitation file per Surah (`001.mp3` … `114.mp3`)
+### Why this is different
 
-For example, download audio from YouTube with `yt-dlp` and name it for Surah 3:
+Most Quran applications couple their study method to a fixed set of recordings.
+This workflow lets the learner supply the reciter they actually follow and then
+builds page-aware Anki practice around that recording.
+
+Its main value is the combination of:
+
+- **Direct canonical alignment.** The Quran text is already known, so the
+  canonical flashcard pipeline force-aligns ordered ayah text directly instead
+  of asking speech recognition to guess what was recited. A separate
+  repetition-aware word strategy is retained for other use cases.
+- **Exact visual context.** Cards use the 15-line King Fahd Madinah Mushaf with
+  fixed line and word positions. The page never reflows, preserving spatial
+  memory used during memorization.
+- **Page-based cumulative practice.** A card introduces one ayah, then supports
+  recitation from the first target ayah on that page through the selected ayah.
+  Text is hidden while listening and revealed while the learner recites.
+- **Flexible playback.** The learner can play one ayah, play the current page
+  block through the selected ayah, scrub to another ayah, or play the complete
+  Quarter-Hizb.
+- **Safe Anki migration.** Stable note GUIDs update existing Quarter-Hizb cards
+  without discarding their review schedules.
+
+![Quarter-Hizb recitation card showing the Madinah Mushaf page, audio controls, and ayah scrubber](docs/images/quarter-hizb-recitation-card.png)
+
+### Fastest path: YouTube CSV to Anki
+
+Install `yt-dlp`, plus the Quran and Anki extras:
 
 ```bash
-yt-dlp \
-  --remote-components ejs:github \
-  --extractor-args "youtube:player_client=default,-android_vr,-android_sdkless" \
-  -x --audio-format mp3 \
-  -o "data/raw_audio/003.%(ext)s" \
-  "https://www.youtube.com/watch?v=0UITOdeCk9w"
+python -m pip install yt-dlp
+python -m pip install -e ".[quran,anki]"
 ```
 
-Change `003` and the URL for another Surah. The output basename must be the
-zero-padded Surah number so the pipeline can locate it. Only download audio
-that you are authorized to use.
-
-#### End-to-end YouTube CSV batch
-
-To download and process multiple Surahs in one command, create a CSV with one
-YouTube URL per Surah:
+Create a CSV containing one complete Surah recording per row:
 
 ```csv
 surah,youtube_url
@@ -183,100 +83,248 @@ surah,youtube_url
 ```
 
 An editable example is available at
-[`docs/quran-youtube-example.csv`](docs/quran-youtube-example.csv). Run:
+[`docs/quran-youtube-example.csv`](docs/quran-youtube-example.csv).
+
+Run the complete workflow:
 
 ```bash
-scripts/run_youtube_csv.sh my-surahs.csv --device cuda
+scripts/run_quran_pipeline.sh my-surahs.csv --device cuda
 ```
 
-The batch validates the complete CSV before doing any work, extracts each audio
-file to `data/raw_audio/<NNN>.mp3`, normalizes it, runs canonical ayah alignment
-and validation, and exports one combined `data/output/anki/quran_quarter_hizb.apkg`.
-Existing raw MP3s are reused by default; use `--force-download` to replace them.
-Use `--no-deck` to download and align without building the Anki package. The
-command requires `yt-dlp` and `ffmpeg` on `PATH` and only authorized recordings
-should be downloaded.
+This command validates the CSV before starting, then for each row:
 
-The aligner downloads canonical Uthmani text from Quran.com when it is missing
-and caches it at `data/text/<NNN>_uthmani.json`; it does not need to be
-predownloaded. Existing cache files are reused.
+1. downloads authorized audio to `data/raw_audio/<NNN>.mp3`;
+2. normalizes it to a 16 kHz mono WAV;
+3. directly aligns every canonical ayah;
+4. verifies complete, contiguous, zero-to-end audio coverage; and
+5. generates the combined Anki package.
 
-### 3. Run the pipeline
+Import the result into Anki:
 
-Each Surah goes through three canonical steps: normalization to a 16 kHz mono
-WAV, direct alignment of canonical ayah text, and validation. Validation requires
-every ayah, optional Bismillah handling, contiguous boundaries, a first start of
-zero, and a final end equal to the complete recording duration.
-
-For the **entire Quran** (all 114 Surahs):
-
-```bash
-python scripts/run_pipeline.py --all --device cuda
+```text
+data/output/anki/quran_quarter_hizb.apkg
 ```
 
-For a subset (e.g. resuming after a failure, or just a few Surahs):
+Existing raw MP3s are reused. Replace them explicitly with `--force-download`,
+or run download and alignment without deck export using `--no-deck`:
 
 ```bash
-python scripts/run_pipeline.py --surahs 1 2 3 --device cpu
+scripts/run_quran_pipeline.sh my-surahs.csv --force-download --device cuda
+scripts/run_quran_pipeline.sh my-surahs.csv --no-deck --device cpu
 ```
 
-The repetition-aware word strategy is explicit and is not used by the cards:
+Only download recordings you are authorized to use.
+
+### Manual Quran commands
+
+If audio is already named `data/raw_audio/005.mp3`:
 
 ```bash
-python scripts/run_pipeline.py --surahs 1 2 3 --strategy word --device cuda
-```
+# Canonical ayah alignment (the default)
+python scripts/run_pipeline.py --surahs 5 --device cuda
 
-The runner prints a pass/fail summary and exits non-zero if any Surah fails.
-Re-run a specific canonical alignment after fixing a hard failure:
-
-```bash
-python -m src.quran_alignment.ayah_align --surah N --device cuda
-python -m src.quran_alignment.ayah_validate --surah N
-```
-
-Cards require canonical text plus a promoted artifact in
-`data/output/ayah_verified/`. Partial Quran coverage is fine; unavailable
-Quarter-Hizb spans are skipped. The legacy web player continues to consume the
-separate word artifacts in `data/output/verified/`.
-
-## Generating a full Anki deck
-
-Once some (or all) Surahs are verified, generate the interactive
-Quarter-Hizb flashcard deck:
-
-```bash
+# Build all Quarter-Hizb cards supported by verified data
 python scripts/generate_anki_cards.py
 ```
 
-This produces `data/output/anki/quran_quarter_hizb.apkg`, ready to import
-into Anki. With no range flags, the generator attempts all QH IDs 1 through
-240 and skips those whose required data is unavailable. Useful flags:
+The optional repetition-aware word workflow is explicit and is not used for
+flashcard playback boundaries:
 
 ```bash
-python scripts/generate_anki_cards.py --qh-start 1 --qh-end 20   # subset, e.g. while verifying incrementally
-python scripts/generate_anki_cards.py --no-audio                  # skip ffmpeg trimming (faster, smaller deck)
-python scripts/generate_anki_cards.py --out my_deck.apkg --deck-name "Quran::My Deck"
+python scripts/run_pipeline.py --surahs 5 --strategy word --device cuda
 ```
 
-Each card uses the canonical 15-line Madinah Mushaf layout and treats each page
-as a recall block. A round plays only its new ayah, reveals that ayah and the
-previously covered ayahs on its page, then hides the text for a cumulative
-recitation period. An ayah scrubber supports interruption and replay. A QH
-crossing a Surah boundary is supported: its ordinary per-Surah audio clips are
-trimmed and concatenated, while JavaScript seeks to each ayah boundary. Every
-Surah used by the QH must have `data/output/verified/<NNN>_aligned.json`; audio
-generation also requires `data/processed_audio/<NNN>.wav`.
-See `scripts/anki_export/README.md` for implementation details and caveats.
+See [Quran export details](scripts/anki_export/README.md) for artifact paths,
+validation rules, and card behavior.
 
-Re-running the generator after verifying more Surahs is safe and
-idempotent — note GUIDs are stable per QH id, so re-importing the
-updated deck into Anki updates existing cards rather than duplicating
-them and preserves their scheduling. Enable updating existing notes in the
-Anki import options. Changed audio may leave the previous clips unused;
-Anki's **Tools > Check Media** can remove them after import.
+---
 
-## Legacy Hifth application
+## Subtitles and media
 
-The original Quran memorization web application remains available as an
-independent SBT build. See [`hifth/README.md`](hifth/README.md). It is not
-required for Quran or general flashcard generation.
+### Why this is useful
+
+This is a batch-first alternative to creating language cards one clip at a
+time. Cards have deterministic identities, and translation, speech, and media
+work are cached. Re-running the same source updates cards instead of creating
+duplicates.
+
+The media importer also produces an immutable timed transcript artifact. That
+artifact separates expensive transcription/extraction from later card recipes,
+making experiments repeatable.
+
+### Subtitle files
+
+Publish every complete subtitle cue with translation and sentence audio:
+
+```bash
+flashcards subtitles lesson.srt \
+  --deck "Japanese::Lesson 1" \
+  --language ja --translate-to en
+```
+
+ASS style selection is supported:
+
+```bash
+flashcards subtitles lesson.ass \
+  --deck "Japanese::Lesson 1" \
+  --language ja --style JP-ja
+```
+
+### Film, video, or audio
+
+Use supplied subtitles when available:
+
+```bash
+flashcards media movie.mkv \
+  --subtitles movie.vi.srt --language vi --out movie.json
+```
+
+Or install local ASR and transcribe media without subtitles:
+
+```bash
+python -m pip install -e ".[asr]"
+flashcards-prepare-asr --model medium
+flashcards media podcast.mp3 --language vi --asr-model medium --out podcast.json
+```
+
+See the [media flashcard guide](docs/MEDIA_FLASHCARDS.md) for formats, caching,
+and Anki requirements.
+
+---
+
+## Productive language islands
+
+### Why this is useful
+
+Language islands are small groups of connected sentences about topics the
+learner expects to discuss: work, family, food, travel, or a daily routine.
+Unlike recognition cards, each card prompts with the learner's source language
+and asks for productive recall in the target language.
+
+Each text file becomes its own ordered Anki subdeck. Translation, target-language
+audio, and stable note identities are cached, so islands can be edited and
+regenerated safely.
+
+### Use it
+
+Place one island in each UTF-8 `.txt` file:
+
+```text
+islands/vietnamese/01_introduction.txt
+islands/vietnamese/02_daily_routine.txt
+islands/vietnamese/03_family_and_friends.txt
+```
+
+Generate the subdecks:
+
+```bash
+flashcards islands islands/vietnamese \
+  --language vi \
+  --deck "Vietnamese::Islands"
+```
+
+The front shows the English sentence. The back reveals the complete translated
+sentence and plays its audio.
+
+---
+
+## Books and plain text
+
+### Why this is useful
+
+This workflow preserves the source order of a book rather than selecting only
+sentences that happen to fit a vocabulary filter. Headings and fragments remain
+cards, positions are stable, and generation can resume from cached translation
+and speech.
+
+### Use it
+
+```bash
+flashcards text book.txt \
+  --language fr --translate-to en \
+  --audio google \
+  --deck "French::Book"
+```
+
+Ancient Greek and Latin can use MMS speech:
+
+```bash
+uv run --extra classical flashcards text plato.txt \
+  --language grc --translate-to en \
+  --audio mms \
+  --deck "Greek::Plato"
+```
+
+Microsoft speech is also available:
+
+```bash
+uv run --extra microsoft flashcards text book.txt \
+  --language de --translate-to en \
+  --audio microsoft \
+  --deck "German::Book"
+```
+
+---
+
+## Classical Greek and Latin
+
+### Why this is different
+
+This workflow replaces isolated vocabulary prompts with attested corpus
+sentences. Replacement notes can include a real citation, contextual
+translation, and generated audio. The migration is conservative: unmatched
+cards remain available for review instead of receiving fabricated examples.
+
+Migration and audio repair are independent and idempotent. Audio can therefore
+be repaired after manual card edits without repeating the corpus migration.
+
+### Use it
+
+Install the classical dependencies and prepare the corpora as described in the
+[classical corpus guide](scripts/classical_cloze/README.md), then run:
+
+```bash
+uv run --extra classical flashcards classical migrate
+uv run --extra classical flashcards classical repair-audio
+```
+
+Choose another audio tempo when needed:
+
+```bash
+uv run --extra classical flashcards classical repair-audio --tempo 0.9
+```
+
+---
+
+## Safety and repeatability
+
+Across the workflows, the project favors:
+
+- stable note identities so regeneration updates rather than duplicates;
+- explicit caches for expensive network or model work;
+- immutable media/transcript artifacts where practical;
+- local processing for Quran alignment and optional media ASR; and
+- Anki as the editor, scheduler, and long-term review store.
+
+Generated material remains a study aid. Quran pronunciation, tajwid, and
+memorization should still be checked with a qualified teacher.
+
+## More documentation
+
+- [Documentation index](docs/README.md)
+- [Media and subtitle cards](docs/MEDIA_FLASHCARDS.md)
+- [Quran Anki implementation](scripts/anki_export/README.md)
+- [Classical corpus migration](scripts/classical_cloze/README.md)
+- [Python API and artifact boundaries](src/flashcards/README.md)
+- [Legacy Hifth web application](hifth/README.md)
+
+## Development
+
+Run the complete test suite:
+
+```bash
+uv run --with pytest --extra quran --extra anki pytest -q
+```
+
+The original Hifth web application is retained under `hifth/` as an independent
+legacy SBT build. It is not required for the current flashcard workflows.
