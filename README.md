@@ -1,73 +1,87 @@
-# Hifth flashcard workflows
+# Hifth Flashcards
 
-This repository contains several focused tools for turning audio, text, and
-corpora into repeatable Anki study material. Choose the workflow that matches
-what you want to learn.
+Local-first pipelines for Quran memorization, language learning, and classical
+text study with Anki.
 
-| Goal | Command or guide |
+The repository combines source acquisition, audio processing, alignment,
+translation, speech generation, citation preservation, and repeatable Anki
+publication. Generated notes use stable identities so a workflow can be rerun
+without creating a second copy of the same material.
+
+## Capabilities
+
+| Workflow | Produces |
 |---|---|
-| Memorize Quran with a chosen reciter and the Madinah Mushaf | [`scripts/run_quran_pipeline.sh`](#quran-memorization) |
-| Make cards from subtitles, films, or recordings | [`flashcards subtitles` / `flashcards media`](#subtitles-and-media) |
-| Build productive speaking “islands” | [`flashcards islands`](#productive-language-islands) |
-| Turn a book or text into ordered sentence cards | [`flashcards text`](#books-and-plain-text) |
-| Build citable reading decks from Greek and Latin editions | [`flashcards classical text`](#classical-greek-and-latin) |
+| [Quran memorization](#quran-memorization) | Page-aware Quarter-Hizb cards using a chosen reciter and the Madinah Mushaf |
+| [Subtitles and media](#subtitles-and-media) | Audio-backed sentence cards from subtitle files, films, and recordings |
+| [Productive language islands](#productive-language-islands) | Topic-focused source-to-target speaking prompts |
+| [Books and plain text](#books-and-plain-text) | Ordered sentence decks with translation and speech |
+| [Classical Greek and Latin](#classical-greek-and-latin) | Citable reading decks from CTS editions with generated audio |
 
-## Common requirements
+## Installation
+
+Requirements vary by workflow:
 
 - Python 3.11 or newer
-- `ffmpeg` on `PATH` for audio processing
-- Anki Desktop and
+- `ffmpeg` for audio conversion and clipping
+- Anki Desktop with
   [AnkiConnect](https://ankiweb.net/shared/info/2055492159) for workflows that
-  publish directly to Anki
+  publish directly to a collection
+- `yt-dlp` when downloading authorized recordings from YouTube
 
-Install the repository in editable mode, adding only the extras needed by the
-workflow you use:
+Install the project in editable mode:
 
 ```bash
 python -m pip install -e .
+```
 
-# Examples of optional capabilities
+Install optional dependencies as needed:
+
+```bash
+# Quran alignment and APKG generation
 python -m pip install -e ".[quran,anki]"
+
+# Local speech recognition for media without subtitles
 python -m pip install -e ".[asr]"
+
+# Ancient Greek and Latin speech generation
 python -m pip install -e ".[classical]"
+
+# Microsoft speech voices
 python -m pip install -e ".[microsoft]"
 ```
 
-`uv run --extra <name>` can be used instead of installing an extra permanently.
-
----
+Equivalent `uv` commands can use `uv run --extra <name>`.
 
 ## Quran memorization
 
-### Why this is different
+The Quran workflow builds Anki cards around the reciter and printed page layout
+used by the learner.
 
-Most Quran applications couple their study method to a fixed set of recordings.
-This workflow lets the learner supply the reciter they actually follow and then
-builds page-aware Anki practice around that recording.
+Recordings are aligned directly against the known, ordered Quran text with a
+Quran-recitation CTC acoustic model. The canonical flashcard pipeline does not
+first ask a transcription model to reconstruct the text. A separate
+repetition-aware word alignment strategy remains available for applications
+that need word-level timing.
 
-Its main value is the combination of:
+Cards use the 15-line King Fahd Madinah Mushaf with fixed line and word
+positions. Each Quarter-Hizb is divided into page-based practice blocks. The
+learner can:
 
-- **Direct canonical alignment.** The Quran text is already known, so the
-  canonical flashcard pipeline force-aligns ordered ayah text directly instead
-  of asking speech recognition to guess what was recited. A separate
-  repetition-aware word strategy is retained for other use cases.
-- **Exact visual context.** Cards use the 15-line King Fahd Madinah Mushaf with
-  fixed line and word positions. The page never reflows, preserving spatial
-  memory used during memorization.
-- **Page-based cumulative practice.** A card introduces one ayah, then supports
-  recitation from the first target ayah on that page through the selected ayah.
-  Text is hidden while listening and revealed while the learner recites.
-- **Flexible playback.** The learner can play one ayah, play the current page
-  block through the selected ayah, scrub to another ayah, or play the complete
-  Quarter-Hizb.
-- **Safe Anki migration.** Stable note GUIDs update existing Quarter-Hizb cards
-  without discarding their review schedules.
+- play one selected ayah;
+- play from the beginning of the current page block through the selected ayah;
+- scrub directly to another ayah;
+- play the complete Quarter-Hizb; and
+- follow the cumulative Mushaf passage while reciting.
+
+Text is hidden during listening and revealed during the learner's recitation.
+Existing Quarter-Hizb notes retain their review history when regenerated.
 
 ![Quarter-Hizb recitation card showing the Madinah Mushaf page, audio controls, and ayah scrubber](docs/images/quarter-hizb-recitation-card.png)
 
-### Fastest path: YouTube CSV to Anki
+### Run from a YouTube CSV
 
-Install `yt-dlp`, plus the Quran and Anki extras:
+Install `yt-dlp` and the Quran dependencies:
 
 ```bash
 python -m pip install yt-dlp
@@ -82,84 +96,74 @@ surah,youtube_url
 2,https://www.youtube.com/watch?v=VIDEO_ID_FOR_SURAH_2
 ```
 
-An editable example is available at
-[`docs/quran-youtube-example.csv`](docs/quran-youtube-example.csv).
+See [`docs/quran-youtube-example.csv`](docs/quran-youtube-example.csv) for an
+editable example.
 
-Run the complete workflow:
+Run the complete pipeline:
 
 ```bash
 scripts/run_quran_pipeline.sh my-surahs.csv --device cuda
 ```
 
-This command validates the CSV before starting, then for each row:
+For each row, the command:
 
 1. downloads authorized audio to `data/raw_audio/<NNN>.mp3`;
 2. normalizes it to a 16 kHz mono WAV;
-3. directly aligns every canonical ayah;
-4. verifies complete, contiguous, zero-to-end audio coverage; and
-5. generates the combined Anki package.
+3. aligns every canonical ayah;
+4. validates complete, contiguous coverage of the recording; and
+5. regenerates the combined Anki package.
 
-Import the result into Anki:
+The resulting deck is written to:
 
 ```text
 data/output/anki/quran_quarter_hizb.apkg
 ```
 
-Existing raw MP3s are reused. Replace them explicitly with `--force-download`,
-or run download and alignment without deck export using `--no-deck`:
+Existing raw recordings are reused by default:
 
 ```bash
+# Replace existing downloads explicitly
 scripts/run_quran_pipeline.sh my-surahs.csv --force-download --device cuda
+
+# Download and align without exporting Anki
 scripts/run_quran_pipeline.sh my-surahs.csv --no-deck --device cpu
 ```
 
 Only download recordings you are authorized to use.
 
-### Manual Quran commands
+### Run from existing audio
 
-If audio is already named `data/raw_audio/005.mp3`:
+Place recordings under `data/raw_audio/` using zero-padded Surah numbers, such
+as `005.mp3`, then run:
 
 ```bash
-# Canonical ayah alignment (the default)
 python scripts/run_pipeline.py --surahs 5 --device cuda
-
-# Build all Quarter-Hizb cards supported by verified data
 python scripts/generate_anki_cards.py
 ```
 
-The optional repetition-aware word workflow is explicit and is not used for
+The optional repetition-aware word strategy is explicit and does not determine
 flashcard playback boundaries:
 
 ```bash
 python scripts/run_pipeline.py --surahs 5 --strategy word --device cuda
 ```
 
-See [Quran export details](scripts/anki_export/README.md) for artifact paths,
-validation rules, and card behavior.
-
----
+See [Quran Anki export details](scripts/anki_export/README.md) for alignment
+artifacts, card fields, media packaging, and validation rules.
 
 ## Subtitles and media
 
-### Why this is useful
-
-This is a batch-first alternative to creating language cards one clip at a
-time. Cards have deterministic identities, and translation, speech, and media
-work are cached. Re-running the same source updates cards instead of creating
-duplicates.
-
-The media importer also produces an immutable timed transcript artifact. That
-artifact separates expensive transcription/extraction from later card recipes,
-making experiments repeatable.
+Subtitle and media workflows generate sentence-level cards in batches. Source
+identity, translation, speech, and extracted media are cached; rerunning a batch
+updates existing notes instead of duplicating them.
 
 ### Subtitle files
-
-Publish every complete subtitle cue with translation and sentence audio:
 
 ```bash
 flashcards subtitles lesson.srt \
   --deck "Japanese::Lesson 1" \
-  --language ja --translate-to en
+  --language ja \
+  --translate-to en
 ```
 
 ASS style selection is supported:
@@ -167,47 +171,46 @@ ASS style selection is supported:
 ```bash
 flashcards subtitles lesson.ass \
   --deck "Japanese::Lesson 1" \
-  --language ja --style JP-ja
+  --language ja \
+  --style JP-ja
 ```
 
-### Film, video, or audio
+### Video and audio
 
-Use supplied subtitles when available:
+Use an existing subtitle track:
 
 ```bash
 flashcards media movie.mkv \
-  --subtitles movie.vi.srt --language vi --out movie.json
+  --subtitles movie.vi.srt \
+  --language vi \
+  --out movie.json
 ```
 
-Or install local ASR and transcribe media without subtitles:
+Or prepare a local ASR model and transcribe media without subtitles:
 
 ```bash
 python -m pip install -e ".[asr]"
 flashcards-prepare-asr --model medium
-flashcards media podcast.mp3 --language vi --asr-model medium --out podcast.json
+flashcards media podcast.mp3 \
+  --language vi \
+  --asr-model medium \
+  --out podcast.json
 ```
 
-See the [media flashcard guide](docs/MEDIA_FLASHCARDS.md) for formats, caching,
-and Anki requirements.
+Media extraction produces a reusable timed transcript artifact rather than
+coupling transcription directly to a single card template.
 
----
+See [Batch media and subtitle flashcards](docs/MEDIA_FLASHCARDS.md) for
+supported formats, caches, translation, and Anki configuration.
 
 ## Productive language islands
 
-### Why this is useful
+A language island is a small set of connected sentences about a topic the
+learner expects to discuss. Each UTF-8 text file becomes an ordered Anki
+subdeck. Cards prompt with the source-language sentence and reveal the complete
+target-language translation with audio.
 
-Language islands are small groups of connected sentences about topics the
-learner expects to discuss: work, family, food, travel, or a daily routine.
-Unlike recognition cards, each card prompts with the learner's source language
-and asks for productive recall in the target language.
-
-Each text file becomes its own ordered Anki subdeck. Translation, target-language
-audio, and stable note identities are cached, so islands can be edited and
-regenerated safely.
-
-### Use it
-
-Place one island in each UTF-8 `.txt` file:
+Example layout:
 
 ```text
 islands/vietnamese/01_introduction.txt
@@ -215,7 +218,7 @@ islands/vietnamese/02_daily_routine.txt
 islands/vietnamese/03_family_and_friends.txt
 ```
 
-Generate the subdecks:
+Generate the deck hierarchy:
 
 ```bash
 flashcards islands islands/vietnamese \
@@ -223,25 +226,19 @@ flashcards islands islands/vietnamese \
   --deck "Vietnamese::Islands"
 ```
 
-The front shows the English sentence. The back reveals the complete translated
-sentence and plays its audio.
-
----
+Files are sorted by name. Translation, speech, and note identities are cached,
+so an island can be revised and regenerated safely.
 
 ## Books and plain text
 
-### Why this is useful
-
-This workflow preserves the source order of a book rather than selecting only
-sentences that happen to fit a vocabulary filter. Headings and fragments remain
-cards, positions are stable, and generation can resume from cached translation
-and speech.
-
-### Use it
+The text workflow creates one ordered card per sentence without filtering out
+headings or fragments. Each note records its source position, and translation
+and speech are cached between runs.
 
 ```bash
 flashcards text book.txt \
-  --language fr --translate-to en \
+  --language fr \
+  --translate-to en \
   --audio google \
   --deck "French::Book"
 ```
@@ -250,65 +247,65 @@ Ancient Greek and Latin can use MMS speech:
 
 ```bash
 uv run --extra classical flashcards text plato.txt \
-  --language grc --translate-to en \
+  --language grc \
+  --translate-to en \
   --audio mms \
   --deck "Greek::Plato"
 ```
 
-Microsoft speech is also available:
+Microsoft voices are also available:
 
 ```bash
 uv run --extra microsoft flashcards text book.txt \
-  --language de --translate-to en \
+  --language de \
+  --translate-to en \
   --audio microsoft \
   --deck "German::Book"
 ```
 
----
-
 ## Classical Greek and Latin
 
-### Why this is different
+The classical reading workflow retrieves source-language editions through
+Canonical Text Services and preserves the scholarly identity of every passage.
+Each note records:
 
-This workflow turns a scholarly digital edition into an ordered reading deck
-without losing its identity. Each note retains its author, work, edition,
-traditional passage reference, full CTS URN, and a link back to Scaife Viewer.
-Ancient Greek or Latin audio is generated with MMS TTS.
+- author and work;
+- edition description;
+- traditional passage citation;
+- edition-specific passage CTS URN;
+- a Scaife Viewer source link;
+- translation; and
+- Ancient Greek or Latin MMS audio.
 
-Friendly author and work names are only a discovery layer. Internally, the
-project uses edition-specific Canonical Text Services identifiers such as:
+Friendly names are used for discovery, while edition and passage identity
+remain explicit. For example:
 
 ```text
 urn:cts:greekLit:tlg0012.tlg001.perseus-grc1:1.1
 ```
 
-The Perseus CTS inventory is cached locally, making author/work discovery
-repeatable while preserving the exact source edition on every card.
+The Perseus CTS inventory is cached under `data/cts/`.
 
-### Use it
-
-Install the classical dependencies and list available authors:
+### Browse the catalog
 
 ```bash
 uv run --extra classical flashcards classical authors
-```
-
-List works and available source-language editions:
-
-```bash
 uv run --extra classical flashcards classical works --author homer
 ```
 
-Generate an ordered deck using friendly names:
+### Generate a reading deck
+
+Resolve a source-language edition from friendly names:
 
 ```bash
 uv run --extra classical flashcards classical text \
-  --author homer --work iliad \
+  --author homer \
+  --work iliad \
   --passage 1.1-1.20 \
   --deck "Greek::Homer::Iliad"
 ```
 
-Or select an exact edition directly:
+Or select an edition directly:
 
 ```bash
 uv run --extra classical flashcards classical text \
@@ -317,30 +314,37 @@ uv run --extra classical flashcards classical text \
   --deck "Greek::Homer::Iliad"
 ```
 
-The completed vocabulary-card migration remains available as a maintenance
-workflow:
+Passage ranges are expanded through the edition's valid-reference inventory and
+retrieved one canonical citation at a time.
+
+### Migration maintenance
+
+The completed corpus-based vocabulary migration remains available for repair
+and maintenance:
 
 ```bash
 uv run --extra classical flashcards classical migrate
 uv run --extra classical flashcards classical repair-audio
 ```
 
----
+See [Classical corpus migration](scripts/classical_cloze/README.md) for corpus
+setup, unmatched-note handling, and recovery procedures.
 
-## Safety and repeatability
+## Data and repeatability
 
-Across the workflows, the project favors:
+The workflows share several operational properties:
 
-- stable note identities so regeneration updates rather than duplicates;
-- explicit caches for expensive network or model work;
-- immutable media/transcript artifacts where practical;
-- local processing for Quran alignment and optional media ASR; and
+- deterministic note identifiers;
+- explicit caches for network and model work;
+- source provenance stored on generated notes;
+- immutable timed media artifacts where practical; and
 - Anki as the editor, scheduler, and long-term review store.
 
-Generated material remains a study aid. Quran pronunciation, tajwid, and
-memorization should still be checked with a qualified teacher.
+Quran pronunciation, tajwid, and memorization should still be checked with a
+qualified teacher. Machine-generated translations and classical audio should be
+reviewed against the cited source editions.
 
-## More documentation
+## Documentation
 
 - [Documentation index](docs/README.md)
 - [Media and subtitle cards](docs/MEDIA_FLASHCARDS.md)
@@ -354,8 +358,8 @@ memorization should still be checked with a qualified teacher.
 Run the complete test suite:
 
 ```bash
-uv run --with pytest --extra quran --extra anki pytest -q
+uv run --with pytest --extra quran --extra anki --extra classical pytest -q
 ```
 
-The original Hifth web application is retained under `hifth/` as an independent
-legacy SBT build. It is not required for the current flashcard workflows.
+The original Hifth web application remains under `hifth/` as an independent
+legacy SBT build. It is not required by the current flashcard workflows.
