@@ -89,6 +89,14 @@ class QuranAnkiPackageTests(unittest.TestCase):
         self.assertIn("timeline[current.start]", FRONT_TEMPLATE)
         self.assertIn("startRound(parseInt(scrubber.value, 10), true)", FRONT_TEMPLATE)
 
+    def test_template_supports_toggleable_ayah_and_page_repetition(self) -> None:
+        self.assertIn("Repeat this ayah", FRONT_TEMPLATE)
+        self.assertIn("Repeat page through this ayah", FRONT_TEMPLATE)
+        self.assertIn("var REPEAT_PASSES = 7", FRONT_TEMPLATE)
+        self.assertIn("repeatRemaining -= 1", FRONT_TEMPLATE)
+        self.assertIn("Stop repeating ayah", FRONT_TEMPLATE)
+        self.assertNotIn("Repeat 7", FRONT_TEMPLATE)
+
     def test_generator_packages_context_under_existing_guid(self) -> None:
         try:
             import genanki  # noqa: F401

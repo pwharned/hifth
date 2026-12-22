@@ -53,6 +53,11 @@ the complete QH without interruption. The APKG contains one ordinary QH audio
 clip, and card JavaScript seeks to the needed ayah boundaries. It does not bake
 repetition or silence into specialized audio files.
 
+Matching repeat controls loop either the selected ayah or the cumulative page
+passage seven times. The active repeat control becomes a stop control; pressing
+it again cancels the loop immediately. After the final pass, the card enters the
+same visible, untimed recitation state as ordinary playback.
+
 Verified ayah artifacts already cover the entire Surah contiguously: every end
 is the following ayah's start, the first segment begins at zero, and the final
 segment ends at the recording duration. The exporter preserves those boundaries.

@@ -47,6 +47,7 @@ CSS = """
   font: inherit;
 }
 .recitation-resume button { cursor: pointer; background: #265fa8; border-color: #3675c5; }
+.recitation-resume button.is-active { background: #9b3d3d; border-color: #cf6262; }
 .recitation-text {
   direction: rtl;
   text-align: justify;
@@ -122,6 +123,8 @@ FRONT_TEMPLATE = """
     <button type="button" class="recitation-next">&#9654;</button>
     <button type="button" class="recitation-start-button">Play this ayah</button>
     <button type="button" class="recitation-page-button">Play page through this ayah</button>
+    <button type="button" class="recitation-repeat-ayah-button">Repeat this ayah</button>
+    <button type="button" class="recitation-repeat-page-button">Repeat page through this ayah</button>
   </div>
   <div class="recitation-text is-hidden"></div>
   <div class="mushaf-pages"></div>
@@ -144,6 +147,8 @@ FRONT_TEMPLATE = """
     var scrubLabel = root.querySelector('.recitation-scrub-label');
     var startButton = root.querySelector('.recitation-start-button');
     var pageButton = root.querySelector('.recitation-page-button');
+    var repeatAyahButton = root.querySelector('.recitation-repeat-ayah-button');
+    var repeatPageButton = root.querySelector('.recitation-repeat-page-button');
     var previousButton = root.querySelector('.recitation-previous');
     var nextButton = root.querySelector('.recitation-next');
     var audio = root.querySelector('audio');
@@ -151,6 +156,10 @@ FRONT_TEMPLATE = """
     var phase = 'idle';
     var ayahPlaybackRequested = false;
     var playbackEndMs = 0;
+    var playbackStartMs = 0;
+    var repeatMode = null;
+    var repeatRemaining = 0;
+    var REPEAT_PASSES = 7;
     scrubber.max = Math.max(0, timeline.length - 1);
 
     function renderAyahs(start, end) {
@@ -249,7 +258,24 @@ FRONT_TEMPLATE = """
         String(seconds).padStart(2, '0');
     }
 
+    function updateRepeatButtons() {
+      var ayahActive = repeatMode === 'ayah';
+      var pageActive = repeatMode === 'page';
+      repeatAyahButton.textContent = ayahActive ? 'Stop repeating ayah' : 'Repeat this ayah';
+      repeatPageButton.textContent = pageActive
+        ? 'Stop repeating page' : 'Repeat page through this ayah';
+      repeatAyahButton.classList.toggle('is-active', ayahActive);
+      repeatPageButton.classList.toggle('is-active', pageActive);
+    }
+
+    function cancelRepeat() {
+      repeatMode = null;
+      repeatRemaining = 0;
+      updateRepeatButtons();
+    }
+
     function showReady(index) {
+      cancelRepeat();
       currentIndex = Math.max(0, Math.min(timeline.length - 1, index));
       var current = timeline[currentIndex];
       scrubber.value = currentIndex;
@@ -280,19 +306,56 @@ FRONT_TEMPLATE = """
       renderAyahs(current.start, current.start);
       highlightMushaf(current.start, current.start, false, current.page);
       textEl.classList.add('is-hidden');
-      return first.audio_start_ms;
+      playbackStartMs = first.audio_start_ms;
+      return playbackStartMs;
+    }
+
+    function playControlledAudio() {
+      if (!audio) return;
+      audio.currentTime = playbackStartMs / 1000;
+      ayahPlaybackRequested = true;
+      var result = audio.play();
+      if (result && result.catch) {
+        result.catch(function () {
+          ayahPlaybackRequested = false;
+          cancelRepeat();
+        });
+      }
     }
 
     function startRound(index, pagePlayback) {
       showReady(index);
       var current = timeline[currentIndex];
-      var playbackStartMs = showListening(current, pagePlayback);
-      if (audio) {
-        audio.currentTime = playbackStartMs / 1000;
-        ayahPlaybackRequested = true;
-        var result = audio.play();
-        if (result && result.catch) result.catch(function () { ayahPlaybackRequested = false; });
+      showListening(current, pagePlayback);
+      playControlledAudio();
+    }
+
+    function toggleRepeat(index, pagePlayback) {
+      var requestedMode = pagePlayback ? 'page' : 'ayah';
+      if (repeatMode === requestedMode) {
+        showReady(currentIndex);
+        return;
       }
+      showReady(index);
+      repeatMode = requestedMode;
+      repeatRemaining = REPEAT_PASSES;
+      updateRepeatButtons();
+      var current = timeline[currentIndex];
+      showListening(current, pagePlayback);
+      progressEl.textContent = pagePlayback ? 'Repeating page passage' : 'Repeating selected ayah';
+      playControlledAudio();
+    }
+
+    function finishListening() {
+      if (audio) audio.pause();
+      if (repeatMode && repeatRemaining > 1) {
+        repeatRemaining -= 1;
+        timerEl.textContent = formatTimer(playbackEndMs - playbackStartMs);
+        playControlledAudio();
+        return;
+      }
+      cancelRepeat();
+      beginRecitation();
     }
 
     if (audio) {
@@ -300,6 +363,7 @@ FRONT_TEMPLATE = """
         if (ayahPlaybackRequested) {
           ayahPlaybackRequested = false;
         } else if (phase !== 'full') {
+          cancelRepeat();
           phase = 'full';
           audio.currentTime = 0;
           phaseEl.textContent = 'Full Quarter-Hizb';
@@ -311,7 +375,7 @@ FRONT_TEMPLATE = """
       });
       audio.addEventListener('ended', function () {
         if (phase === 'listen') {
-          beginRecitation();
+          finishListening();
         } else if (phase === 'full') {
           phase = 'idle';
           phaseEl.textContent = 'Complete';
@@ -337,8 +401,7 @@ FRONT_TEMPLATE = """
         var remaining = playbackEndMs - (audio.currentTime * 1000);
         timerEl.textContent = formatTimer(remaining);
         if (remaining <= 40) {
-          audio.pause();
-          beginRecitation();
+          finishListening();
         }
       }
       window.setTimeout(update, 100);
@@ -347,9 +410,16 @@ FRONT_TEMPLATE = """
     scrubber.addEventListener('input', function () { showReady(parseInt(scrubber.value, 10)); });
     startButton.addEventListener('click', function () { startRound(parseInt(scrubber.value, 10), false); });
     pageButton.addEventListener('click', function () { startRound(parseInt(scrubber.value, 10), true); });
+    repeatAyahButton.addEventListener('click', function () {
+      toggleRepeat(parseInt(scrubber.value, 10), false);
+    });
+    repeatPageButton.addEventListener('click', function () {
+      toggleRepeat(parseInt(scrubber.value, 10), true);
+    });
     previousButton.addEventListener('click', function () { showReady(currentIndex - 1); });
     nextButton.addEventListener('click', function () { showReady(currentIndex + 1); });
     renderMushaf();
+    updateRepeatButtons();
     showReady(0);
     update();
   })();

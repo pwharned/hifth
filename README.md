@@ -70,6 +70,7 @@ learner can:
 
 - play one selected ayah;
 - play from the beginning of the current page block through the selected ayah;
+- repeat either of those playback ranges as a toggleable practice loop;
 - scrub directly to another ayah;
 - play the complete Quarter-Hizb; and
 - follow the cumulative Mushaf passage while reciting.
