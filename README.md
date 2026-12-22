@@ -75,6 +75,10 @@ learner can:
 - play the complete Quarter-Hizb; and
 - follow the cumulative Mushaf passage while reciting.
 
+During complete Quarter-Hizb playback, the scrubber follows the current ayah.
+The tracked ayah can be replayed in place; playback then pauses at the next ayah
+until the learner resumes with the audio control.
+
 Text is hidden during listening and revealed during the learner's recitation.
 Existing Quarter-Hizb notes retain their review history when regenerated.
 

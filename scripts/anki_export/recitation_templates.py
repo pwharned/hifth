@@ -324,9 +324,11 @@ FRONT_TEMPLATE = """
     }
 
     function startRound(index, pagePlayback) {
+      var interruptedFullPlayback = phase === 'full' || phase === 'full-paused';
       showReady(index);
       var current = timeline[currentIndex];
       showListening(current, pagePlayback);
+      if (interruptedFullPlayback && !pagePlayback) phase = 'replay-from-full';
       playControlledAudio();
     }
 
@@ -348,6 +350,27 @@ FRONT_TEMPLATE = """
 
     function finishListening() {
       if (audio) audio.pause();
+      if (phase === 'replay-from-full') {
+        if (currentIndex + 1 < timeline.length) {
+          currentIndex += 1;
+          var next = timeline[currentIndex];
+          audio.currentTime = next.audio_start_ms / 1000;
+          scrubber.value = currentIndex;
+          scrubLabel.textContent = ayahs[currentIndex].number + ' · page ' + next.page;
+          phase = 'full-paused';
+          phaseEl.textContent = 'Paused';
+          timerEl.textContent = '--:--';
+          progressEl.textContent = 'Press the audio player to continue full playback';
+          renderAyahs(next.start, next.start);
+          highlightMushaf(next.start, next.start, false, next.page);
+          textEl.classList.add('is-hidden');
+        } else {
+          phase = 'complete';
+          phaseEl.textContent = 'Complete';
+          progressEl.textContent = 'Full Quarter-Hizb completed';
+        }
+        return;
+      }
       if (repeatMode && repeatRemaining > 1) {
         repeatRemaining -= 1;
         timerEl.textContent = formatTimer(playbackEndMs - playbackStartMs);
@@ -362,6 +385,11 @@ FRONT_TEMPLATE = """
       audio.addEventListener('play', function () {
         if (ayahPlaybackRequested) {
           ayahPlaybackRequested = false;
+        } else if (phase === 'full-paused') {
+          phase = 'full';
+          phaseEl.textContent = 'Full Quarter-Hizb';
+          timerEl.textContent = '--:--';
+          progressEl.textContent = 'Playing uninterrupted';
         } else if (phase !== 'full') {
           cancelRepeat();
           phase = 'full';
@@ -374,7 +402,7 @@ FRONT_TEMPLATE = """
         }
       });
       audio.addEventListener('ended', function () {
-        if (phase === 'listen') {
+        if (phase === 'listen' || phase === 'replay-from-full') {
           finishListening();
         } else if (phase === 'full') {
           phase = 'idle';
@@ -397,7 +425,23 @@ FRONT_TEMPLATE = """
 
     function update() {
       var current = timeline[currentIndex];
-      if (phase === 'listen' && audio) {
+      if (phase === 'full' && audio) {
+        var fullTimeMs = audio.currentTime * 1000;
+        for (var index = 0; index < timeline.length; index++) {
+          if (fullTimeMs >= timeline[index].audio_start_ms &&
+              fullTimeMs < timeline[index].audio_end_ms) {
+            if (index !== currentIndex) {
+              currentIndex = index;
+              current = timeline[currentIndex];
+              scrubber.value = currentIndex;
+              scrubLabel.textContent = ayahs[currentIndex].number + ' · page ' + current.page;
+              renderAyahs(current.start, current.start);
+              highlightMushaf(current.start, current.start, false, current.page);
+            }
+            break;
+          }
+        }
+      } else if ((phase === 'listen' || phase === 'replay-from-full') && audio) {
         var remaining = playbackEndMs - (audio.currentTime * 1000);
         timerEl.textContent = formatTimer(remaining);
         if (remaining <= 40) {

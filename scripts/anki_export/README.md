@@ -58,6 +58,12 @@ passage seven times. The active repeat control becomes a stop control; pressing
 it again cancels the loop immediately. After the final pass, the card enters the
 same visible, untimed recitation state as ordinary playback.
 
+During uninterrupted full-QH playback, the ayah scrubber follows the current
+audio position. Pressing **Play this ayah** temporarily replays that tracked
+ayah. When it finishes, the player seeks to the following ayah and remains
+paused; the learner resumes manually with the native audio Play control. Moving
+the scrubber instead exits that full-playback context and returns to Ready.
+
 Verified ayah artifacts already cover the entire Surah contiguously: every end
 is the following ayah's start, the first segment begins at zero, and the final
 segment ends at the recording duration. The exporter preserves those boundaries.

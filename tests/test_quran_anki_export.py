@@ -97,6 +97,12 @@ class QuranAnkiPackageTests(unittest.TestCase):
         self.assertIn("Stop repeating ayah", FRONT_TEMPLATE)
         self.assertNotIn("Repeat 7", FRONT_TEMPLATE)
 
+    def test_full_playback_tracks_ayah_and_pauses_after_contextual_replay(self) -> None:
+        self.assertIn("phase === 'replay-from-full'", FRONT_TEMPLATE)
+        self.assertIn("phase = 'full-paused'", FRONT_TEMPLATE)
+        self.assertIn("Press the audio player to continue full playback", FRONT_TEMPLATE)
+        self.assertIn("scrubber.value = currentIndex", FRONT_TEMPLATE)
+
     def test_generator_packages_context_under_existing_guid(self) -> None:
         try:
             import genanki  # noqa: F401
