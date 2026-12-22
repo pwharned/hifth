@@ -14,6 +14,7 @@ data/output/ayah_emissions/
 data/output/anki/
 data/qcf4/
 data/classical_cloze/
+data/cts/
 .venv/
 *.analysis-cache.json
 *.transcription-cache.json

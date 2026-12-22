@@ -6,7 +6,8 @@ Choose the workflow that matches the material you want to study.
 |---|---|
 | Make language-learning cards from audio or video | [Media flashcards](MEDIA_FLASHCARDS.md) |
 | Align Quran recitation and generate Anki cards | [Root Quran guide](../README.md#quran-memorization) |
-| Migrate Greek and Latin vocabulary cards | [Classical corpus cloze](../scripts/classical_cloze/README.md) |
+| Build Greek and Latin reading decks from CTS editions | [Root classical guide](../README.md#classical-greek-and-latin) |
+| Maintain the completed vocabulary migration | [Classical corpus migration](../scripts/classical_cloze/README.md) |
 | Develop or run the legacy Hifth web app | [Legacy Hifth](../hifth/README.md) |
 | Restore the Greek/Latin migration after remote sync | [Anki sync recovery](ANKI_SYNC_RECOVERY.md) |
 

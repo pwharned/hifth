@@ -10,7 +10,7 @@ what you want to learn.
 | Make cards from subtitles, films, or recordings | [`flashcards subtitles` / `flashcards media`](#subtitles-and-media) |
 | Build productive speaking “islands” | [`flashcards islands`](#productive-language-islands) |
 | Turn a book or text into ordered sentence cards | [`flashcards text`](#books-and-plain-text) |
-| Replace Greek/Latin vocabulary cards with attested examples | [`flashcards classical`](#classical-greek-and-latin) |
+| Build citable reading decks from Greek and Latin editions | [`flashcards classical text`](#classical-greek-and-latin) |
 
 ## Common requirements
 
@@ -270,28 +270,59 @@ uv run --extra microsoft flashcards text book.txt \
 
 ### Why this is different
 
-This workflow replaces isolated vocabulary prompts with attested corpus
-sentences. Replacement notes can include a real citation, contextual
-translation, and generated audio. The migration is conservative: unmatched
-cards remain available for review instead of receiving fabricated examples.
+This workflow turns a scholarly digital edition into an ordered reading deck
+without losing its identity. Each note retains its author, work, edition,
+traditional passage reference, full CTS URN, and a link back to Scaife Viewer.
+Ancient Greek or Latin audio is generated with MMS TTS.
 
-Migration and audio repair are independent and idempotent. Audio can therefore
-be repaired after manual card edits without repeating the corpus migration.
+Friendly author and work names are only a discovery layer. Internally, the
+project uses edition-specific Canonical Text Services identifiers such as:
+
+```text
+urn:cts:greekLit:tlg0012.tlg001.perseus-grc1:1.1
+```
+
+The Perseus CTS inventory is cached locally, making author/work discovery
+repeatable while preserving the exact source edition on every card.
 
 ### Use it
 
-Install the classical dependencies and prepare the corpora as described in the
-[classical corpus guide](scripts/classical_cloze/README.md), then run:
+Install the classical dependencies and list available authors:
+
+```bash
+uv run --extra classical flashcards classical authors
+```
+
+List works and available source-language editions:
+
+```bash
+uv run --extra classical flashcards classical works --author homer
+```
+
+Generate an ordered deck using friendly names:
+
+```bash
+uv run --extra classical flashcards classical text \
+  --author homer --work iliad \
+  --passage 1.1-1.20 \
+  --deck "Greek::Homer::Iliad"
+```
+
+Or select an exact edition directly:
+
+```bash
+uv run --extra classical flashcards classical text \
+  --urn urn:cts:greekLit:tlg0012.tlg001.perseus-grc1 \
+  --passage 1.1-1.20 \
+  --deck "Greek::Homer::Iliad"
+```
+
+The completed vocabulary-card migration remains available as a maintenance
+workflow:
 
 ```bash
 uv run --extra classical flashcards classical migrate
 uv run --extra classical flashcards classical repair-audio
-```
-
-Choose another audio tempo when needed:
-
-```bash
-uv run --extra classical flashcards classical repair-audio --tempo 0.9
 ```
 
 ---
@@ -314,7 +345,7 @@ memorization should still be checked with a qualified teacher.
 - [Documentation index](docs/README.md)
 - [Media and subtitle cards](docs/MEDIA_FLASHCARDS.md)
 - [Quran Anki implementation](scripts/anki_export/README.md)
-- [Classical corpus migration](scripts/classical_cloze/README.md)
+- [Classical migration maintenance](scripts/classical_cloze/README.md)
 - [Python API and artifact boundaries](src/flashcards/README.md)
 - [Legacy Hifth web application](hifth/README.md)
 

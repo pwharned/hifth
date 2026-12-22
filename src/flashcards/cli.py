@@ -49,6 +49,20 @@ def _parser() -> argparse.ArgumentParser:
 
     classical = commands.add_parser("classical", help="classical corpus card workflows")
     classical_commands = classical.add_subparsers(dest="classical_command", required=True)
+    authors = classical_commands.add_parser("authors", help="list authors in the cached Perseus CTS inventory")
+    authors.add_argument("--refresh", action="store_true")
+    works = classical_commands.add_parser("works", help="list CTS works and editions for an author")
+    works.add_argument("--author", required=True)
+    works.add_argument("--refresh", action="store_true")
+    classical_text = classical_commands.add_parser("text", help="generate ordered cards from a CTS passage")
+    classical_text.add_argument("--urn", help="edition-level CTS URN")
+    classical_text.add_argument("--author", help="friendly author name, used with --work")
+    classical_text.add_argument("--work", help="friendly work title, used with --author")
+    classical_text.add_argument("--passage", required=True, help="work-specific citation or range")
+    classical_text.add_argument("--deck", required=True)
+    classical_text.add_argument("--translate-to", default="en")
+    classical_text.add_argument("--cache", type=Path)
+    classical_text.add_argument("--refresh", action="store_true")
     migrate = classical_commands.add_parser("migrate")
     migrate.add_argument("--corpora", type=Path, default=Path("data/classical_cloze/corpora"))
     migrate.add_argument(
@@ -79,13 +93,45 @@ def _parser() -> argparse.ArgumentParser:
 
 
 def main(argv: Sequence[str] | None = None) -> None:
-    args = _parser().parse_args(argv)
+    parser = _parser()
+    args = parser.parse_args(argv)
     if args.command == "media":
         from .import_media import main as import_media
 
         import_media(args.args)
         return
     if args.command == "classical":
+        if args.classical_command in {"authors", "works"}:
+            from .cts import CtsRepository
+
+            repository = CtsRepository()
+            if args.classical_command == "authors":
+                print(json.dumps([
+                    {"slug": author_slug, "author": author}
+                    for author_slug, author in repository.authors(args.refresh)
+                ], ensure_ascii=False))
+            else:
+                print(json.dumps([
+                    {
+                        "author": item.author, "work": item.work, "work_slug": item.work_slug,
+                        "language": item.language, "edition": item.edition,
+                        "edition_urn": item.edition_urn,
+                        "citation_scheme": item.citation_scheme,
+                    }
+                    for item in repository.works(args.author, args.refresh)
+                ], ensure_ascii=False))
+            return
+        if args.classical_command == "text":
+            from .classical_text import generate_from_cts
+
+            if not args.urn and not (args.author and args.work):
+                parser.error("classical text requires --urn or both --author and --work")
+            print(json.dumps(generate_from_cts(
+                urn=args.urn, author=args.author, work=args.work, passage=args.passage,
+                deck=args.deck, translate_to=args.translate_to, cache_path=args.cache,
+                refresh=args.refresh,
+            )))
+            return
         from .recipes.classical import ClassicalMigration
 
         recipe = ClassicalMigration(
