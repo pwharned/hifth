@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "source_sha256": "0be4074c60bfb1cd10311147017de0185f9563f4c4c27f3e237fcf8a359fc2ef",
+  "source_language": "en",
+  "target_language": "vi",
+  "audio_provider": "google",
+  "microsoft_voice": null,
+  "sentences": {
+    "island-e824035c10da96161027bc34": {
+      "translation": "Tôi thức dậy vào buổi sáng."
+    },
+    "island-0c63a3975378d42a508c0521": {
+      "translation": "Tôi uống một cốc nước."
+    },
+    "island-d57fc40d4d93b09b9d6e1538": {
+      "translation": "Sau đó tôi ăn sáng."
+    },
+    "island-d5a71e8e1d7b60eb26d4e4d7": {
+      "translation": "Tôi làm việc vào ban ngày."
+    },
+    "island-a9356a639c402a200a044c4d": {
+      "translation": "Tôi ăn trưa vào buổi chiều."
+    },
+    "island-abb3a85a1fe6a543dda3df5e": {
+      "translation": "Sau giờ làm việc, tôi về nhà."
+    },
+    "island-541594e5d7f084b950d1ef8d": {
+      "translation": "Buổi tối, tôi ăn tối."
+    },
+    "island-393e0932c3745324488155fb": {
+      "translation": "Thỉnh thoảng tôi đọc một cuốn sách."
+    },
+    "island-deabb1e5018820977e8e2926": {
+      "translation": "Tôi đi ngủ vào ban đêm."
+    },
+    "island-dec9f97bc4b2ca34e5fe59ae": {
+      "translation": "Bạn làm gì mỗi ngày?"
+    }
+  }
+}

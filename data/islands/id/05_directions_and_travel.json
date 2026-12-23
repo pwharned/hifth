@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "source_sha256": "a6b67c6152d2b4d765ee756c8832ad5b668cd2b3519280b9d286a2eb42c423a8",
+  "source_language": "en",
+  "target_language": "id",
+  "audio_provider": "google",
+  "microsoft_voice": null,
+  "sentences": {
+    "island-26f6b29f3f8802e69d1ee14c": {
+      "translation": "Permisi."
+    },
+    "island-96bd12a87dd0f8b155eea2d8": {
+      "translation": "Dimana stasiun keretanya?"
+    },
+    "island-59d89a776d5cb76b48ed1305": {
+      "translation": "Apakah dekat sini?"
+    },
+    "island-79f70e2f8199ca961c963ca8": {
+      "translation": "Tolong tunjukkan saya di peta."
+    },
+    "island-9ad5a0e212217ff74772883f": {
+      "translation": "Haruskah saya ke kiri atau ke kanan?"
+    },
+    "island-d307ee03a32be614b960f1c6": {
+      "translation": "Saya ingin membeli tiket."
+    },
+    "island-32fa2aa9115212a287c9320d": {
+      "translation": "Jam berapa kereta berangkat?"
+    },
+    "island-f4cfbe666d69b5a6b7c230c5": {
+      "translation": "Berapa lama perjalanannya?"
+    },
+    "island-71f2b0f0f0081cb1f2b11ab6": {
+      "translation": "Terima kasih atas bantuan Anda."
+    }
+  }
+}

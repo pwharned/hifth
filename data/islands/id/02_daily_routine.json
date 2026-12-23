@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "source_sha256": "0be4074c60bfb1cd10311147017de0185f9563f4c4c27f3e237fcf8a359fc2ef",
+  "source_language": "en",
+  "target_language": "id",
+  "audio_provider": "google",
+  "microsoft_voice": null,
+  "sentences": {
+    "island-84cff15bc5d412349022e058": {
+      "translation": "Saya bangun di pagi hari."
+    },
+    "island-84d87e65a7f87ebbd9c9762c": {
+      "translation": "Saya minum segelas air."
+    },
+    "island-dbf56067e420eeaf62b2b620": {
+      "translation": "Lalu aku sarapan."
+    },
+    "island-6eba2bf6c3e3d5d22e5bc9e9": {
+      "translation": "Saya bekerja di siang hari."
+    },
+    "island-643d6e2dad592e7ec1e7c812": {
+      "translation": "Saya makan siang di sore hari."
+    },
+    "island-6d421da63d3daa5a38275659": {
+      "translation": "Setelah bekerja, saya pulang."
+    },
+    "island-0e1e5315f896861b72b79cb4": {
+      "translation": "Di malam hari, saya makan malam."
+    },
+    "island-db94e9779dd3860ff5df4e6c": {
+      "translation": "Terkadang saya membaca buku."
+    },
+    "island-650b7452c51db39d71b24a73": {
+      "translation": "Saya pergi tidur di malam hari."
+    },
+    "island-b26dfcb07d829602269e5003": {
+      "translation": "Apa yang kamu lakukan setiap hari?"
+    }
+  }
+}

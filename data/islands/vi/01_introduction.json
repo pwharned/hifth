@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "source_sha256": "ae1c7a9a28e1646e50503966bfa15afa465062c65cead209d513b297ee62b9f3",
+  "source_language": "en",
+  "target_language": "vi",
+  "audio_provider": "google",
+  "microsoft_voice": null,
+  "sentences": {
+    "island-219862f33fb5e2381a9e5d42": {
+      "translation": "Xin chào."
+    },
+    "island-d690e9f11c1b3f22c2a6cd25": {
+      "translation": "Tên tôi là..."
+    },
+    "island-ce88a2ca0b917a86e6d3583a": {
+      "translation": "Tôi đến từ..."
+    },
+    "island-68151c966b564e4824aa8aab": {
+      "translation": "Tôi nói tiếng Anh."
+    },
+    "island-003e7ef8286f3f9ae68c6e7c": {
+      "translation": "Tôi đang học một ngôn ngữ mới."
+    },
+    "island-9dad1d7eea6c703444cc58a5": {
+      "translation": "Tôi thích đọc sách."
+    },
+    "island-93501e9840ed5cda3849c3cf": {
+      "translation": "Tôi cũng thích nghe nhạc."
+    },
+    "island-1cfabf3e73917c83cb16a6c5": {
+      "translation": "Rất vui được gặp bạn."
+    },
+    "island-4fd042951641aed934f085e2": {
+      "translation": "Tên bạn là gì?"
+    }
+  }
+}

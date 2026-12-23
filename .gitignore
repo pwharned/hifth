@@ -38,3 +38,20 @@ target/
 output.log
 project/project/
 project/target/
+*.srt
+*.zip
+# Audio / media outputs (generated, large binaries)
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.m4a
+# Subtitle exports
+*.ass
+*.vtt
+# Generated batch workspaces (media + manifests)
+data/srt-batch/
+data/text-batch/
+ZZ_audio_L01/
+# Island audio, keep JSON content tracked
+data/islands/*/audio/

@@ -1,0 +1,2902 @@
+{
+  "artifact_type": "media",
+  "id": "artifact-e60b731dfa191598ead8c212",
+  "language": "ja",
+  "media": [
+    {
+      "checksum_sha256": "0f4c05424432f55bf25ce1160bbd681db2f4849d631cc03456e1a9a3e303e76e",
+      "duration_ms": 59839.5,
+      "id": "media-0f4c05424432f55bf25ce116",
+      "language": "ja",
+      "path": "../ZZ_audio_L01/ZZ_[01-01]_kiku1.mp3",
+      "source_url": null,
+      "title": "ZZ_[01-01]_kiku1"
+    }
+  ],
+  "schema_version": 1,
+  "title": "ZZ_[01-01]_kiku1",
+  "utterances": [
+    {
+      "confidence": 0.8420138888888888,
+      "end_ms": 4980.0,
+      "id": "utterance-7bb13532f9b64aa1d28ada4b",
+      "media_id": "media-0f4c05424432f55bf25ce116",
+      "provenance": [
+        "transcript:asr",
+        "engine:faster-whisper",
+        "model:medium",
+        "version:1.2.1",
+        "source-offset-ms:0",
+        "device=cuda",
+        "compute_type=int8_float16",
+        "cpu_threads=16",
+        "beam_size=5",
+        "vad_filter=true",
+        "model_digest=08e178d48790749d25932bbc082711ddcfdfbc4f",
+        "ctranslate2_version=4.8.1",
+        "audio-stream:0"
+      ],
+      "start_ms": 1200.0,
+      "text": "日本の生活にはもう慣れましたか?",
+      "tokens": [
+        {
+          "confidence": 0.256103515625,
+          "end_ms": 1960.0,
+          "span": {
+            "end_char": 1,
+            "start_char": 0
+          },
+          "start_ms": 1200.0,
+          "text": "日"
+        },
+        {
+          "confidence": 0.256103515625,
+          "end_ms": 1960.0,
+          "span": {
+            "end_char": 2,
+            "start_char": 1
+          },
+          "start_ms": 1200.0,
+          "text": "本"
+        },
+        {
+          "confidence": 0.9912109375,
+          "end_ms": 2240.0,
+          "span": {
+            "end_char": 3,
+            "start_char": 2
+          },
+          "start_ms": 1960.0,
+          "text": "の"
+        },
+        {
+          "confidence": 0.9931640625,
+          "end_ms": 2660.0,
+          "span": {
+            "end_char": 4,
+            "start_char": 3
+          },
+          "start_ms": 2240.0,
+          "text": "生"
+        },
+        {
+          "confidence": 0.9931640625,
+          "end_ms": 2660.0,
+          "span": {
+            "end_char": 5,
+            "start_char": 4
+          },
+          "start_ms": 2240.0,
+          "text": "活"
+        },
+        {
+          "confidence": 0.98486328125,
+          "end_ms": 3120.0,
+          "span": {
+            "end_char": 6,
+            "start_char": 5
+          },
+          "start_ms": 2660.0,
+          "text": "に"
+        },
+        {
+          "confidence": 0.98486328125,
+          "end_ms": 3120.0,
+          "span": {
+            "end_char": 7,
+            "start_char": 6
+          },
+          "start_ms": 2660.0,
+          "text": "は"
+        },
+        {
+          "confidence": 0.50390625,
+          "end_ms": 3560.0,
+          "span": {
+            "end_char": 8,
+            "start_char": 7
+          },
+          "start_ms": 3120.0,
+          "text": "も"
+        },
+        {
+          "confidence": 0.50390625,
+          "end_ms": 3560.0,
+          "span": {
+            "end_char": 9,
+            "start_char": 8
+          },
+          "start_ms": 3120.0,
+          "text": "う"
+        },
+        {
+          "confidence": 0.866943359375,
+          "end_ms": 3740.0,
+          "span": {
+            "end_char": 10,
+            "start_char": 9
+          },
+          "start_ms": 3560.0,
+          "text": "慣"
+        },
+        {
+          "confidence": 0.99169921875,
+          "end_ms": 3900.0,
+          "span": {
+            "end_char": 11,
+            "start_char": 10
+          },
+          "start_ms": 3740.0,
+          "text": "れ"
+        },
+        {
+          "confidence": 0.99267578125,
+          "end_ms": 4200.0,
+          "span": {
+            "end_char": 12,
+            "start_char": 11
+          },
+          "start_ms": 3900.0,
+          "text": "ま"
+        },
+        {
+          "confidence": 0.99267578125,
+          "end_ms": 4200.0,
+          "span": {
+            "end_char": 13,
+            "start_char": 12
+          },
+          "start_ms": 3900.0,
+          "text": "し"
+        },
+        {
+          "confidence": 0.99267578125,
+          "end_ms": 4200.0,
+          "span": {
+            "end_char": 14,
+            "start_char": 13
+          },
+          "start_ms": 3900.0,
+          "text": "た"
+        },
+        {
+          "confidence": 0.99755859375,
+          "end_ms": 4980.0,
+          "span": {
+            "end_char": 15,
+            "start_char": 14
+          },
+          "start_ms": 4200.0,
+          "text": "か"
+        },
+        {
+          "confidence": null,
+          "end_ms": null,
+          "span": {
+            "end_char": 16,
+            "start_char": 15
+          },
+          "start_ms": null,
+          "text": "?"
+        }
+      ],
+      "translation": null
+    },
+    {
+      "confidence": 0.8369140625,
+      "end_ms": 7660.0,
+      "id": "utterance-4f4fb027de3ab4ee239a08ac",
+      "media_id": "media-0f4c05424432f55bf25ce116",
+      "provenance": [
+        "transcript:asr",
+        "engine:faster-whisper",
+        "model:medium",
+        "version:1.2.1",
+        "source-offset-ms:0",
+        "device=cuda",
+        "compute_type=int8_float16",
+        "cpu_threads=16",
+        "beam_size=5",
+        "vad_filter=true",
+        "model_digest=08e178d48790749d25932bbc082711ddcfdfbc4f",
+        "ctranslate2_version=4.8.1",
+        "audio-stream:0"
+      ],
+      "start_ms": 6000.0,
+      "text": "私も慣れました",
+      "tokens": [
+        {
+          "confidence": 0.21826171875,
+          "end_ms": 6440.0,
+          "span": {
+            "end_char": 1,
+            "start_char": 0
+          },
+          "start_ms": 6000.0,
+          "text": "私"
+        },
+        {
+          "confidence": 0.97802734375,
+          "end_ms": 6680.0,
+          "span": {
+            "end_char": 2,
+            "start_char": 1
+          },
+          "start_ms": 6440.0,
+          "text": "も"
+        },
+        {
+          "confidence": 0.9931640625,
+          "end_ms": 6820.0,
+          "span": {
+            "end_char": 3,
+            "start_char": 2
+          },
+          "start_ms": 6680.0,
+          "text": "慣"
+        },
+        {
+          "confidence": 0.99609375,
+          "end_ms": 6960.0,
+          "span": {
+            "end_char": 4,
+            "start_char": 3
+          },
+          "start_ms": 6820.0,
+          "text": "れ"
+        },
+        {
+          "confidence": 0.9990234375,
+          "end_ms": 7660.0,
+          "span": {
+            "end_char": 5,
+            "start_char": 4
+          },
+          "start_ms": 6960.0,
+          "text": "ま"
+        },
+        {
+          "confidence": 0.9990234375,
+          "end_ms": 7660.0,
+          "span": {
+            "end_char": 6,
+            "start_char": 5
+          },
+          "start_ms": 6960.0,
+          "text": "し"
+        },
+        {
+          "confidence": 0.9990234375,
+          "end_ms": 7660.0,
+          "span": {
+            "end_char": 7,
+            "start_char": 6
+          },
+          "start_ms": 6960.0,
+          "text": "た"
+        }
+      ],
+      "translation": null
+    },
+    {
+      "confidence": 0.9842122395833334,
+      "end_ms": 9240.0,
+      "id": "utterance-5819cdccc55cc24c594e5985",
+      "media_id": "media-0f4c05424432f55bf25ce116",
+      "provenance": [
+        "transcript:asr",
+        "engine:faster-whisper",
+        "model:medium",
+        "version:1.2.1",
+        "source-offset-ms:0",
+        "device=cuda",
+        "compute_type=int8_float16",
+        "cpu_threads=16",
+        "beam_size=5",
+        "vad_filter=true",
+        "model_digest=08e178d48790749d25932bbc082711ddcfdfbc4f",
+        "ctranslate2_version=4.8.1",
+        "audio-stream:0"
+      ],
+      "start_ms": 7660.0,
+      "text": "私もです",
+      "tokens": [
+        {
+          "confidence": 0.95849609375,
+          "end_ms": 8220.0,
+          "span": {
+            "end_char": 1,
+            "start_char": 0
+          },
+          "start_ms": 7660.0,
+          "text": "私"
+        },
+        {
+          "confidence": 0.99560546875,
+          "end_ms": 8440.0,
+          "span": {
+            "end_char": 2,
+            "start_char": 1
+          },
+          "start_ms": 8220.0,
+          "text": "も"
+        },
+        {
+          "confidence": 0.99853515625,
+          "end_ms": 9240.0,
+          "span": {
+            "end_char": 3,
+            "start_char": 2
+          },
+          "start_ms": 8440.0,
+          "text": "で"
+        },
+        {
+          "confidence": 0.99853515625,
+          "end_ms": 9240.0,
+          "span": {
+            "end_char": 4,
+            "start_char": 3
+          },
+          "start_ms": 8440.0,
+          "text": "す"
+        }
+      ],
+      "translation": null
+    },
+    {
+      "confidence": 0.9533978630514706,
+      "end_ms": 14380.0,
+      "id": "utterance-1bc8aac9846c3e1a6423ea63",
+      "media_id": "media-0f4c05424432f55bf25ce116",
+      "provenance": [
+        "transcript:asr",
+        "engine:faster-whisper",
+        "model:medium",
+        "version:1.2.1",
+        "source-offset-ms:0",
+        "device=cuda",
+        "compute_type=int8_float16",
+        "cpu_threads=16",
+        "beam_size=5",
+        "vad_filter=true",
+        "model_digest=08e178d48790749d25932bbc082711ddcfdfbc4f",
+        "ctranslate2_version=4.8.1",
+        "audio-stream:0"
+      ],
+      "start_ms": 9240.0,
+      "text": "今は仕事だけじゃなくて時々旅行したりもしています",
+      "tokens": [
+        {
+          "confidence": 0.82958984375,
+          "end_ms": 9620.0,
+          "span": {
+            "end_char": 1,
+            "start_char": 0
+          },
+          "start_ms": 9240.0,
+          "text": "今"
+        },
+        {
+          "confidence": 0.99658203125,
+          "end_ms": 10200.0,
+          "span": {
+            "end_char": 2,
+            "start_char": 1
+          },
+          "start_ms": 9620.0,
+          "text": "は"
+        },
+        {
+          "confidence": 0.965576171875,
+          "end_ms": 10420.0,
+          "span": {
+            "end_char": 3,
+            "start_char": 2
+          },
+          "start_ms": 10200.0,
+          "text": "仕"
+        },
+        {
+          "confidence": 1.0,
+          "end_ms": 10620.0,
+          "span": {
+            "end_char": 4,
+            "start_char": 3
+          },
+          "start_ms": 10420.0,
+          "text": "事"
+        },
+        {
+          "confidence": 0.99853515625,
+          "end_ms": 10860.0,
+          "span": {
+            "end_char": 5,
+            "start_char": 4
+          },
+          "start_ms": 10620.0,
+          "text": "だ"
+        },
+        {
+          "confidence": 0.99853515625,
+          "end_ms": 10860.0,
+          "span": {
+            "end_char": 6,
+            "start_char": 5
+          },
+          "start_ms": 10620.0,
+          "text": "け"
+        },
+        {
+          "confidence": 0.97412109375,
+          "end_ms": 11060.0,
+          "span": {
+            "end_char": 7,
+            "start_char": 6
+          },
+          "start_ms": 10860.0,
+          "text": "じ"
+        },
+        {
+          "confidence": 0.97412109375,
+          "end_ms": 11060.0,
+          "span": {
+            "end_char": 8,
+            "start_char": 7
+          },
+          "start_ms": 10860.0,
+          "text": "ゃ"
+        },
+        {
+          "confidence": 0.99853515625,
+          "end_ms": 11260.0,
+          "span": {
+            "end_char": 9,
+            "start_char": 8
+          },
+          "start_ms": 11060.0,
+          "text": "な"
+        },
+        {
+          "confidence": 0.99853515625,
+          "end_ms": 11260.0,
+          "span": {
+            "end_char": 10,
+            "start_char": 9
+          },
+          "start_ms": 11060.0,
+          "text": "く"
+        },
+        {
+          "confidence": 0.99169921875,
+          "end_ms": 11860.0,
+          "span": {
+            "end_char": 11,
+            "start_char": 10
+          },
+          "start_ms": 11260.0,
+          "text": "て"
+        },
+        {
+          "confidence": 0.65283203125,
+          "end_ms": 12100.0,
+          "span": {
+            "end_char": 12,
+            "start_char": 11
+          },
+          "start_ms": 11860.0,
+          "text": "時"
+        },
+        {
+          "confidence": 0.99755859375,
+          "end_ms": 12480.0,
+          "span": {
+            "end_char": 13,
+            "start_char": 12
+          },
+          "start_ms": 12100.0,
+          "text": "々"
+        },
+        {
+          "confidence": 0.9404296875,
+          "end_ms": 12840.0,
+          "span": {
+            "end_char": 14,
+            "start_char": 13
+          },
+          "start_ms": 12480.0,
+          "text": "旅"
+        },
+        {
+          "confidence": 0.99951171875,
+          "end_ms": 13000.0,
+          "span": {
+            "end_char": 15,
+            "start_char": 14
+          },
+          "start_ms": 12840.0,
+          "text": "行"
+        },
+        {
+          "confidence": 0.8984375,
+          "end_ms": 13220.0,
+          "span": {
+            "end_char": 16,
+            "start_char": 15
+          },
+          "start_ms": 13000.0,
+          "text": "し"
+        },
+        {
+          "confidence": 0.8984375,
+          "end_ms": 13220.0,
+          "span": {
+            "end_char": 17,
+            "start_char": 16
+          },
+          "start_ms": 13000.0,
+          "text": "た"
+        },
+        {
+          "confidence": 0.9990234375,
+          "end_ms": 13360.0,
+          "span": {
+            "end_char": 18,
+            "start_char": 17
+          },
+          "start_ms": 13220.0,
+          "text": "り"
+        },
+        {
+          "confidence": 0.98193359375,
+          "end_ms": 13500.0,
+          "span": {
+            "end_char": 19,
+            "start_char": 18
+          },
+          "start_ms": 13360.0,
+          "text": "も"
+        },
+        {
+          "confidence": 0.99267578125,
+          "end_ms": 13680.0,
+          "span": {
+            "end_char": 20,
+            "start_char": 19
+          },
+          "start_ms": 13500.0,
+          "text": "し"
+        },
+        {
+          "confidence": 0.99267578125,
+          "end_ms": 13680.0,
+          "span": {
+            "end_char": 21,
+            "start_char": 20
+          },
+          "start_ms": 13500.0,
+          "text": "て"
+        },
+        {
+          "confidence": 0.99072265625,
+          "end_ms": 14380.0,
+          "span": {
+            "end_char": 22,
+            "start_char": 21
+          },
+          "start_ms": 13680.0,
+          "text": "い"
+        },
+        {
+          "confidence": 0.99072265625,
+          "end_ms": 14380.0,
+          "span": {
+            "end_char": 23,
+            "start_char": 22
+          },
+          "start_ms": 13680.0,
+          "text": "ま"
+        },
+        {
+          "confidence": 0.99072265625,
+          "end_ms": 14380.0,
+          "span": {
+            "end_char": 24,
+            "start_char": 23
+          },
+          "start_ms": 13680.0,
+          "text": "す"
+        }
+      ],
+      "translation": null
+    },
+    {
+      "confidence": 0.9911358173076923,
+      "end_ms": 17980.0,
+      "id": "utterance-751836b93aa86478e9fcd7b6",
+      "media_id": "media-0f4c05424432f55bf25ce116",
+      "provenance": [
+        "transcript:asr",
+        "engine:faster-whisper",
+        "model:medium",
+        "version:1.2.1",
+        "source-offset-ms:0",
+        "device=cuda",
+        "compute_type=int8_float16",
+        "cpu_threads=16",
+        "beam_size=5",
+        "vad_filter=true",
+        "model_digest=08e178d48790749d25932bbc082711ddcfdfbc4f",
+        "ctranslate2_version=4.8.1",
+        "audio-stream:0"
+      ],
+      "start_ms": 14380.0,
+      "text": "私も休みの日はスポーツをしています",
+      "tokens": [
+        {
+          "confidence": 0.98193359375,
+          "end_ms": 14880.0,
+          "span": {
+            "end_char": 1,
+            "start_char": 0
+          },
+          "start_ms": 14380.0,
+          "text": "私"
+        },
+        {
+          "confidence": 0.98974609375,
+          "end_ms": 15180.0,
+          "span": {
+            "end_char": 2,
+            "start_char": 1
+          },
+          "start_ms": 14880.0,
+          "text": "も"
+        },
+        {
+          "confidence": 0.98779296875,
+          "end_ms": 15460.0,
+          "span": {
+            "end_char": 3,
+            "start_char": 2
+          },
+          "start_ms": 15180.0,
+          "text": "休"
+        },
+        {
+          "confidence": 0.9970703125,
+          "end_ms": 15640.0,
+          "span": {
+            "end_char": 4,
+            "start_char": 3
+          },
+          "start_ms": 15460.0,
+          "text": "み"
+        },
+        {
+          "confidence": 0.998046875,
+          "end_ms": 15740.0,
+          "span": {
+            "end_char": 5,
+            "start_char": 4
+          },
+          "start_ms": 15640.0,
+          "text": "の"
+        },
+        {
+          "confidence": 0.99853515625,
+          "end_ms": 15900.0,
+          "span": {
+            "end_char": 6,
+            "start_char": 5
+          },
+          "start_ms": 15740.0,
+          "text": "日"
+        },
+        {
+          "confidence": 0.99267578125,
+          "end_ms": 16079.999999999998,
+          "span": {
+            "end_char": 7,
+            "start_char": 6
+          },
+          "start_ms": 15900.0,
+          "text": "は"
+        },
+        {
+          "confidence": 0.95654296875,
+          "end_ms": 16239.999999999998,
+          "span": {
+            "end_char": 8,
+            "start_char": 7
+          },
+          "start_ms": 16079.999999999998,
+          "text": "ス"
+        },
+        {
+          "confidence": 0.998046875,
+          "end_ms": 16379.999999999998,
+          "span": {
+            "end_char": 9,
+            "start_char": 8
+          },
+          "start_ms": 16239.999999999998,
+          "text": "ポ"
+        },
+        {
+          "confidence": 0.9990234375,
+          "end_ms": 16440.0,
+          "span": {
+            "end_char": 10,
+            "start_char": 9
+          },
+          "start_ms": 16379.999999999998,
+          "text": "ー"
+        },
+        {
+          "confidence": 0.9990234375,
+          "end_ms": 16440.0,
+          "span": {
+            "end_char": 11,
+            "start_char": 10
+          },
+          "start_ms": 16379.999999999998,
+          "text": "ツ"
+        },
+        {
+          "confidence": 0.99609375,
+          "end_ms": 16600.0,
+          "span": {
+            "end_char": 12,
+            "start_char": 11
+          },
+          "start_ms": 16440.0,
+          "text": "を"
+        },
+        {
+          "confidence": 0.9990234375,
+          "end_ms": 16780.0,
+          "span": {
+            "end_char": 13,
+            "start_char": 12
+          },
+          "start_ms": 16600.0,
+          "text": "し"
+        },
+        {
+          "confidence": 0.9990234375,
+          "end_ms": 16780.0,
+          "span": {
+            "end_char": 14,
+            "start_char": 13
+          },
+          "start_ms": 16600.0,
+          "text": "て"
+        },
+        {
+          "confidence": 0.990234375,
+          "end_ms": 17980.0,
+          "span": {
+            "end_char": 15,
+            "start_char": 14
+          },
+          "start_ms": 16780.0,
+          "text": "い"
+        },
+        {
+          "confidence": 0.990234375,
+          "end_ms": 17980.0,
+          "span": {
+            "end_char": 16,
+            "start_char": 15
+          },
+          "start_ms": 16780.0,
+          "text": "ま"
+        },
+        {
+          "confidence": 0.990234375,
+          "end_ms": 17980.0,
+          "span": {
+            "end_char": 17,
+            "start_char": 16
+          },
+          "start_ms": 16780.0,
+          "text": "す"
+        }
+      ],
+      "translation": null
+    },
+    {
+      "confidence": 0.188720703125,
+      "end_ms": 19520.0,
+      "id": "utterance-a5e04323c9a5163eb86b57bd",
+      "media_id": "media-0f4c05424432f55bf25ce116",
+      "provenance": [
+        "transcript:asr",
+        "engine:faster-whisper",
+        "model:medium",
+        "version:1.2.1",
+        "source-offset-ms:0",
+        "device=cuda",
+        "compute_type=int8_float16",
+        "cpu_threads=16",
+        "beam_size=5",
+        "vad_filter=true",
+        "model_digest=08e178d48790749d25932bbc082711ddcfdfbc4f",
+        "ctranslate2_version=4.8.1",
+        "audio-stream:0"
+      ],
+      "start_ms": 19080.0,
+      "text": "1",
+      "tokens": [
+        {
+          "confidence": 0.188720703125,
+          "end_ms": 19520.0,
+          "span": {
+            "end_char": 1,
+            "start_char": 0
+          },
+          "start_ms": 19080.0,
+          "text": "1"
+        }
+      ],
+      "translation": null
+    },
+    {
+      "confidence": 0.9605243389423077,
+      "end_ms": 22900.0,
+      "id": "utterance-e2a5d8927991fb8cfb7efd5b",
+      "media_id": "media-0f4c05424432f55bf25ce116",
+      "provenance": [
+        "transcript:asr",
+        "engine:faster-whisper",
+        "model:medium",
+        "version:1.2.1",
+        "source-offset-ms:0",
+        "device=cuda",
+        "compute_type=int8_float16",
+        "cpu_threads=16",
+        "beam_size=5",
+        "vad_filter=true",
+        "model_digest=08e178d48790749d25932bbc082711ddcfdfbc4f",
+        "ctranslate2_version=4.8.1",
+        "audio-stream:0"
+      ],
+      "start_ms": 19520.0,
+      "text": "トンさんはどんなスポーツをするんですか?",
+      "tokens": [
+        {
+          "confidence": 0.58154296875,
+          "end_ms": 19880.0,
+          "span": {
+            "end_char": 1,
+            "start_char": 0
+          },
+          "start_ms": 19520.0,
+          "text": "ト"
+        },
+        {
+          "confidence": 0.9765625,
+          "end_ms": 19960.0,
+          "span": {
+            "end_char": 2,
+            "start_char": 1
+          },
+          "start_ms": 19880.0,
+          "text": "ン"
+        },
+        {
+          "confidence": 0.98095703125,
+          "end_ms": 20180.0,
+          "span": {
+            "end_char": 3,
+            "start_char": 2
+          },
+          "start_ms": 19960.0,
+          "text": "さ"
+        },
+        {
+          "confidence": 0.98095703125,
+          "end_ms": 20180.0,
+          "span": {
+            "end_char": 4,
+            "start_char": 3
+          },
+          "start_ms": 19960.0,
+          "text": "ん"
+        },
+        {
+          "confidence": 0.99853515625,
+          "end_ms": 20760.0,
+          "span": {
+            "end_char": 5,
+            "start_char": 4
+          },
+          "start_ms": 20180.0,
+          "text": "は"
+        },
+        {
+          "confidence": 0.974609375,
+          "end_ms": 20960.0,
+          "span": {
+            "end_char": 6,
+            "start_char": 5
+          },
+          "start_ms": 20760.0,
+          "text": "ど"
+        },
+        {
+          "confidence": 0.99951171875,
+          "end_ms": 21120.0,
+          "span": {
+            "end_char": 7,
+            "start_char": 6
+          },
+          "start_ms": 20960.0,
+          "text": "ん"
+        },
+        {
+          "confidence": 0.99951171875,
+          "end_ms": 21120.0,
+          "span": {
+            "end_char": 8,
+            "start_char": 7
+          },
+          "start_ms": 20960.0,
+          "text": "な"
+        },
+        {
+          "confidence": 0.99755859375,
+          "end_ms": 21360.0,
+          "span": {
+            "end_char": 9,
+            "start_char": 8
+          },
+          "start_ms": 21120.0,
+          "text": "ス"
+        },
+        {
+          "confidence": 0.99951171875,
+          "end_ms": 21480.0,
+          "span": {
+            "end_char": 10,
+            "start_char": 9
+          },
+          "start_ms": 21360.0,
+          "text": "ポ"
+        },
+        {
+          "confidence": 0.9990234375,
+          "end_ms": 21580.0,
+          "span": {
+            "end_char": 11,
+            "start_char": 10
+          },
+          "start_ms": 21480.0,
+          "text": "ー"
+        },
+        {
+          "confidence": 0.9990234375,
+          "end_ms": 21580.0,
+          "span": {
+            "end_char": 12,
+            "start_char": 11
+          },
+          "start_ms": 21480.0,
+          "text": "ツ"
+        },
+        {
+          "confidence": 0.99462890625,
+          "end_ms": 21800.0,
+          "span": {
+            "end_char": 13,
+            "start_char": 12
+          },
+          "start_ms": 21580.0,
+          "text": "を"
+        },
+        {
+          "confidence": 0.99462890625,
+          "end_ms": 21920.0,
+          "span": {
+            "end_char": 14,
+            "start_char": 13
+          },
+          "start_ms": 21800.0,
+          "text": "す"
+        },
+        {
+          "confidence": 0.99462890625,
+          "end_ms": 21920.0,
+          "span": {
+            "end_char": 15,
+            "start_char": 14
+          },
+          "start_ms": 21800.0,
+          "text": "る"
+        },
+        {
+          "confidence": 0.990234375,
+          "end_ms": 22280.0,
+          "span": {
+            "end_char": 16,
+            "start_char": 15
+          },
+          "start_ms": 21920.0,
+          "text": "ん"
+        },
+        {
+          "confidence": 0.990234375,
+          "end_ms": 22280.0,
+          "span": {
+            "end_char": 17,
+            "start_char": 16
+          },
+          "start_ms": 21920.0,
+          "text": "で"
+        },
+        {
+          "confidence": 0.990234375,
+          "end_ms": 22280.0,
+          "span": {
+            "end_char": 18,
+            "start_char": 17
+          },
+          "start_ms": 21920.0,
+          "text": "す"
+        },
+        {
+          "confidence": 0.99951171875,
+          "end_ms": 22900.0,
+          "span": {
+            "end_char": 19,
+            "start_char": 18
+          },
+          "start_ms": 22280.0,
+          "text": "か"
+        },
+        {
+          "confidence": null,
+          "end_ms": null,
+          "span": {
+            "end_char": 20,
+            "start_char": 19
+          },
+          "start_ms": null,
+          "text": "?"
+        }
+      ],
+      "translation": null
+    },
+    {
+      "confidence": 0.9651041666666667,
+      "end_ms": 27440.0,
+      "id": "utterance-9a640573d1a9d5b013e47440",
+      "media_id": "media-0f4c05424432f55bf25ce116",
+      "provenance": [
+        "transcript:asr",
+        "engine:faster-whisper",
+        "model:medium",
+        "version:1.2.1",
+        "source-offset-ms:0",
+        "device=cuda",
+        "compute_type=int8_float16",
+        "cpu_threads=16",
+        "beam_size=5",
+        "vad_filter=true",
+        "model_digest=08e178d48790749d25932bbc082711ddcfdfbc4f",
+        "ctranslate2_version=4.8.1",
+        "audio-stream:0"
+      ],
+      "start_ms": 23360.0,
+      "text": "私は毎週土曜日にフットサルをやっています",
+      "tokens": [
+        {
+          "confidence": 0.99609375,
+          "end_ms": 23520.0,
+          "span": {
+            "end_char": 1,
+            "start_char": 0
+          },
+          "start_ms": 23360.0,
+          "text": "私"
+        },
+        {
+          "confidence": 0.99951171875,
+          "end_ms": 23920.0,
+          "span": {
+            "end_char": 2,
+            "start_char": 1
+          },
+          "start_ms": 23520.0,
+          "text": "は"
+        },
+        {
+          "confidence": 0.989990234375,
+          "end_ms": 24240.0,
+          "span": {
+            "end_char": 3,
+            "start_char": 2
+          },
+          "start_ms": 23920.0,
+          "text": "毎"
+        },
+        {
+          "confidence": 0.9892578125,
+          "end_ms": 24460.0,
+          "span": {
+            "end_char": 4,
+            "start_char": 3
+          },
+          "start_ms": 24240.0,
+          "text": "週"
+        },
+        {
+          "confidence": 0.998046875,
+          "end_ms": 24660.0,
+          "span": {
+            "end_char": 5,
+            "start_char": 4
+          },
+          "start_ms": 24460.0,
+          "text": "土"
+        },
+        {
+          "confidence": 0.999267578125,
+          "end_ms": 24780.0,
+          "span": {
+            "end_char": 6,
+            "start_char": 5
+          },
+          "start_ms": 24660.0,
+          "text": "曜"
+        },
+        {
+          "confidence": 0.998046875,
+          "end_ms": 24960.0,
+          "span": {
+            "end_char": 7,
+            "start_char": 6
+          },
+          "start_ms": 24780.0,
+          "text": "日"
+        },
+        {
+          "confidence": 0.9970703125,
+          "end_ms": 25500.0,
+          "span": {
+            "end_char": 8,
+            "start_char": 7
+          },
+          "start_ms": 24960.0,
+          "text": "に"
+        },
+        {
+          "confidence": 0.60791015625,
+          "end_ms": 25720.0,
+          "span": {
+            "end_char": 9,
+            "start_char": 8
+          },
+          "start_ms": 25500.0,
+          "text": "フ"
+        },
+        {
+          "confidence": 0.92822265625,
+          "end_ms": 25840.0,
+          "span": {
+            "end_char": 10,
+            "start_char": 9
+          },
+          "start_ms": 25720.0,
+          "text": "ッ"
+        },
+        {
+          "confidence": 0.92822265625,
+          "end_ms": 25840.0,
+          "span": {
+            "end_char": 11,
+            "start_char": 10
+          },
+          "start_ms": 25720.0,
+          "text": "ト"
+        },
+        {
+          "confidence": 0.9921875,
+          "end_ms": 25960.0,
+          "span": {
+            "end_char": 12,
+            "start_char": 11
+          },
+          "start_ms": 25840.0,
+          "text": "サ"
+        },
+        {
+          "confidence": 0.99853515625,
+          "end_ms": 26020.0,
+          "span": {
+            "end_char": 13,
+            "start_char": 12
+          },
+          "start_ms": 25960.0,
+          "text": "ル"
+        },
+        {
+          "confidence": 0.99658203125,
+          "end_ms": 26200.0,
+          "span": {
+            "end_char": 14,
+            "start_char": 13
+          },
+          "start_ms": 26020.0,
+          "text": "を"
+        },
+        {
+          "confidence": 0.99755859375,
+          "end_ms": 26420.0,
+          "span": {
+            "end_char": 15,
+            "start_char": 14
+          },
+          "start_ms": 26200.0,
+          "text": "や"
+        },
+        {
+          "confidence": 0.99755859375,
+          "end_ms": 26420.0,
+          "span": {
+            "end_char": 16,
+            "start_char": 15
+          },
+          "start_ms": 26200.0,
+          "text": "っ"
+        },
+        {
+          "confidence": 0.99755859375,
+          "end_ms": 26420.0,
+          "span": {
+            "end_char": 17,
+            "start_char": 16
+          },
+          "start_ms": 26200.0,
+          "text": "て"
+        },
+        {
+          "confidence": 0.98828125,
+          "end_ms": 27440.0,
+          "span": {
+            "end_char": 18,
+            "start_char": 17
+          },
+          "start_ms": 26420.0,
+          "text": "い"
+        },
+        {
+          "confidence": 0.98828125,
+          "end_ms": 27440.0,
+          "span": {
+            "end_char": 19,
+            "start_char": 18
+          },
+          "start_ms": 26420.0,
+          "text": "ま"
+        },
+        {
+          "confidence": 0.98828125,
+          "end_ms": 27440.0,
+          "span": {
+            "end_char": 20,
+            "start_char": 19
+          },
+          "start_ms": 26420.0,
+          "text": "す"
+        }
+      ],
+      "translation": null
+    },
+    {
+      "confidence": 0.9275930304276315,
+      "end_ms": 31500.0,
+      "id": "utterance-81ec1a5fad5c2e821b63740f",
+      "media_id": "media-0f4c05424432f55bf25ce116",
+      "provenance": [
+        "transcript:asr",
+        "engine:faster-whisper",
+        "model:medium",
+        "version:1.2.1",
+        "source-offset-ms:0",
+        "device=cuda",
+        "compute_type=int8_float16",
+        "cpu_threads=16",
+        "beam_size=5",
+        "vad_filter=true",
+        "model_digest=08e178d48790749d25932bbc082711ddcfdfbc4f",
+        "ctranslate2_version=4.8.1",
+        "audio-stream:0"
+      ],
+      "start_ms": 27440.0,
+      "text": "住んでる町にフットサルチームがあるのでそこに入りました",
+      "tokens": [
+        {
+          "confidence": 0.96728515625,
+          "end_ms": 27900.0,
+          "span": {
+            "end_char": 1,
+            "start_char": 0
+          },
+          "start_ms": 27440.0,
+          "text": "住"
+        },
+        {
+          "confidence": 0.9931640625,
+          "end_ms": 28060.0,
+          "span": {
+            "end_char": 2,
+            "start_char": 1
+          },
+          "start_ms": 27900.0,
+          "text": "ん"
+        },
+        {
+          "confidence": 0.9931640625,
+          "end_ms": 28060.0,
+          "span": {
+            "end_char": 3,
+            "start_char": 2
+          },
+          "start_ms": 27900.0,
+          "text": "で"
+        },
+        {
+          "confidence": 0.91455078125,
+          "end_ms": 28140.0,
+          "span": {
+            "end_char": 4,
+            "start_char": 3
+          },
+          "start_ms": 28060.0,
+          "text": "る"
+        },
+        {
+          "confidence": 0.7607421875,
+          "end_ms": 28400.0,
+          "span": {
+            "end_char": 5,
+            "start_char": 4
+          },
+          "start_ms": 28140.0,
+          "text": "町"
+        },
+        {
+          "confidence": 0.990234375,
+          "end_ms": 28620.0,
+          "span": {
+            "end_char": 6,
+            "start_char": 5
+          },
+          "start_ms": 28400.0,
+          "text": "に"
+        },
+        {
+          "confidence": 0.736328125,
+          "end_ms": 28820.0,
+          "span": {
+            "end_char": 7,
+            "start_char": 6
+          },
+          "start_ms": 28620.0,
+          "text": "フ"
+        },
+        {
+          "confidence": 0.9423828125,
+          "end_ms": 28920.0,
+          "span": {
+            "end_char": 8,
+            "start_char": 7
+          },
+          "start_ms": 28820.0,
+          "text": "ッ"
+        },
+        {
+          "confidence": 0.9423828125,
+          "end_ms": 28920.0,
+          "span": {
+            "end_char": 9,
+            "start_char": 8
+          },
+          "start_ms": 28820.0,
+          "text": "ト"
+        },
+        {
+          "confidence": 0.9833984375,
+          "end_ms": 29060.0,
+          "span": {
+            "end_char": 10,
+            "start_char": 9
+          },
+          "start_ms": 28920.0,
+          "text": "サ"
+        },
+        {
+          "confidence": 0.9970703125,
+          "end_ms": 29160.0,
+          "span": {
+            "end_char": 11,
+            "start_char": 10
+          },
+          "start_ms": 29060.0,
+          "text": "ル"
+        },
+        {
+          "confidence": 0.9892578125,
+          "end_ms": 29360.0,
+          "span": {
+            "end_char": 12,
+            "start_char": 11
+          },
+          "start_ms": 29160.0,
+          "text": "チ"
+        },
+        {
+          "confidence": 0.99951171875,
+          "end_ms": 29420.0,
+          "span": {
+            "end_char": 13,
+            "start_char": 12
+          },
+          "start_ms": 29360.0,
+          "text": "ー"
+        },
+        {
+          "confidence": 0.99951171875,
+          "end_ms": 29420.0,
+          "span": {
+            "end_char": 14,
+            "start_char": 13
+          },
+          "start_ms": 29360.0,
+          "text": "ム"
+        },
+        {
+          "confidence": 0.98046875,
+          "end_ms": 29640.0,
+          "span": {
+            "end_char": 15,
+            "start_char": 14
+          },
+          "start_ms": 29420.0,
+          "text": "が"
+        },
+        {
+          "confidence": 0.970703125,
+          "end_ms": 29740.0,
+          "span": {
+            "end_char": 16,
+            "start_char": 15
+          },
+          "start_ms": 29640.0,
+          "text": "あ"
+        },
+        {
+          "confidence": 0.970703125,
+          "end_ms": 29740.0,
+          "span": {
+            "end_char": 17,
+            "start_char": 16
+          },
+          "start_ms": 29640.0,
+          "text": "る"
+        },
+        {
+          "confidence": 0.9775390625,
+          "end_ms": 30180.0,
+          "span": {
+            "end_char": 18,
+            "start_char": 17
+          },
+          "start_ms": 29740.0,
+          "text": "の"
+        },
+        {
+          "confidence": 0.9775390625,
+          "end_ms": 30180.0,
+          "span": {
+            "end_char": 19,
+            "start_char": 18
+          },
+          "start_ms": 29740.0,
+          "text": "で"
+        },
+        {
+          "confidence": 0.458251953125,
+          "end_ms": 30560.0,
+          "span": {
+            "end_char": 20,
+            "start_char": 19
+          },
+          "start_ms": 30180.0,
+          "text": "そ"
+        },
+        {
+          "confidence": 0.9970703125,
+          "end_ms": 30660.0,
+          "span": {
+            "end_char": 21,
+            "start_char": 20
+          },
+          "start_ms": 30560.0,
+          "text": "こ"
+        },
+        {
+          "confidence": 0.98779296875,
+          "end_ms": 30800.0,
+          "span": {
+            "end_char": 22,
+            "start_char": 21
+          },
+          "start_ms": 30660.0,
+          "text": "に"
+        },
+        {
+          "confidence": 0.98486328125,
+          "end_ms": 30920.0,
+          "span": {
+            "end_char": 23,
+            "start_char": 22
+          },
+          "start_ms": 30800.0,
+          "text": "入"
+        },
+        {
+          "confidence": 0.99365234375,
+          "end_ms": 31500.0,
+          "span": {
+            "end_char": 24,
+            "start_char": 23
+          },
+          "start_ms": 30920.0,
+          "text": "り"
+        },
+        {
+          "confidence": 0.99365234375,
+          "end_ms": 31500.0,
+          "span": {
+            "end_char": 25,
+            "start_char": 24
+          },
+          "start_ms": 30920.0,
+          "text": "ま"
+        },
+        {
+          "confidence": 0.99365234375,
+          "end_ms": 31500.0,
+          "span": {
+            "end_char": 26,
+            "start_char": 25
+          },
+          "start_ms": 30920.0,
+          "text": "し"
+        },
+        {
+          "confidence": 0.99365234375,
+          "end_ms": 31500.0,
+          "span": {
+            "end_char": 27,
+            "start_char": 26
+          },
+          "start_ms": 30920.0,
+          "text": "た"
+        }
+      ],
+      "translation": null
+    },
+    {
+      "confidence": 0.9322125834803427,
+      "end_ms": 40740.0,
+      "id": "utterance-79d4188ed338507e0ea79a90",
+      "media_id": "media-0f4c05424432f55bf25ce116",
+      "provenance": [
+        "transcript:asr",
+        "engine:faster-whisper",
+        "model:medium",
+        "version:1.2.1",
+        "source-offset-ms:0",
+        "device=cuda",
+        "compute_type=int8_float16",
+        "cpu_threads=16",
+        "beam_size=5",
+        "vad_filter=true",
+        "model_digest=08e178d48790749d25932bbc082711ddcfdfbc4f",
+        "ctranslate2_version=4.8.1",
+        "audio-stream:0"
+      ],
+      "start_ms": 32400.0,
+      "text": "フットサルって何でしたっけ まあサッカーに似てるんですけどでももっと気軽にできるんですよ",
+      "tokens": [
+        {
+          "confidence": 0.65673828125,
+          "end_ms": 32780.0,
+          "span": {
+            "end_char": 1,
+            "start_char": 0
+          },
+          "start_ms": 32400.0,
+          "text": "フ"
+        },
+        {
+          "confidence": 0.98388671875,
+          "end_ms": 32940.0,
+          "span": {
+            "end_char": 2,
+            "start_char": 1
+          },
+          "start_ms": 32780.0,
+          "text": "ッ"
+        },
+        {
+          "confidence": 0.98388671875,
+          "end_ms": 32940.0,
+          "span": {
+            "end_char": 3,
+            "start_char": 2
+          },
+          "start_ms": 32780.0,
+          "text": "ト"
+        },
+        {
+          "confidence": 0.99365234375,
+          "end_ms": 33120.0,
+          "span": {
+            "end_char": 4,
+            "start_char": 3
+          },
+          "start_ms": 32940.0,
+          "text": "サ"
+        },
+        {
+          "confidence": 0.99853515625,
+          "end_ms": 33300.0,
+          "span": {
+            "end_char": 5,
+            "start_char": 4
+          },
+          "start_ms": 33120.0,
+          "text": "ル"
+        },
+        {
+          "confidence": 0.97998046875,
+          "end_ms": 33960.0,
+          "span": {
+            "end_char": 6,
+            "start_char": 5
+          },
+          "start_ms": 33300.0,
+          "text": "っ"
+        },
+        {
+          "confidence": 0.97998046875,
+          "end_ms": 33960.0,
+          "span": {
+            "end_char": 7,
+            "start_char": 6
+          },
+          "start_ms": 33300.0,
+          "text": "て"
+        },
+        {
+          "confidence": 0.58349609375,
+          "end_ms": 34180.0,
+          "span": {
+            "end_char": 8,
+            "start_char": 7
+          },
+          "start_ms": 33960.0,
+          "text": "何"
+        },
+        {
+          "confidence": 0.99853515625,
+          "end_ms": 34460.0,
+          "span": {
+            "end_char": 9,
+            "start_char": 8
+          },
+          "start_ms": 34180.0,
+          "text": "で"
+        },
+        {
+          "confidence": 0.99853515625,
+          "end_ms": 34460.0,
+          "span": {
+            "end_char": 10,
+            "start_char": 9
+          },
+          "start_ms": 34180.0,
+          "text": "し"
+        },
+        {
+          "confidence": 0.99853515625,
+          "end_ms": 34460.0,
+          "span": {
+            "end_char": 11,
+            "start_char": 10
+          },
+          "start_ms": 34180.0,
+          "text": "た"
+        },
+        {
+          "confidence": 0.994140625,
+          "end_ms": 34800.0,
+          "span": {
+            "end_char": 12,
+            "start_char": 11
+          },
+          "start_ms": 34460.0,
+          "text": "っ"
+        },
+        {
+          "confidence": 0.9990234375,
+          "end_ms": 35300.0,
+          "span": {
+            "end_char": 13,
+            "start_char": 12
+          },
+          "start_ms": 34800.0,
+          "text": "け"
+        },
+        {
+          "confidence": 0.054351806640625,
+          "end_ms": 36000.0,
+          "span": {
+            "end_char": 15,
+            "start_char": 14
+          },
+          "start_ms": 35300.0,
+          "text": "ま"
+        },
+        {
+          "confidence": 0.91845703125,
+          "end_ms": 36260.0,
+          "span": {
+            "end_char": 16,
+            "start_char": 15
+          },
+          "start_ms": 36000.0,
+          "text": "あ"
+        },
+        {
+          "confidence": 0.974609375,
+          "end_ms": 36520.0,
+          "span": {
+            "end_char": 17,
+            "start_char": 16
+          },
+          "start_ms": 36260.0,
+          "text": "サ"
+        },
+        {
+          "confidence": 0.99951171875,
+          "end_ms": 36660.0,
+          "span": {
+            "end_char": 18,
+            "start_char": 17
+          },
+          "start_ms": 36520.0,
+          "text": "ッ"
+        },
+        {
+          "confidence": 0.99951171875,
+          "end_ms": 36680.0,
+          "span": {
+            "end_char": 19,
+            "start_char": 18
+          },
+          "start_ms": 36660.0,
+          "text": "カ"
+        },
+        {
+          "confidence": 0.9990234375,
+          "end_ms": 36820.0,
+          "span": {
+            "end_char": 20,
+            "start_char": 19
+          },
+          "start_ms": 36680.0,
+          "text": "ー"
+        },
+        {
+          "confidence": 0.99658203125,
+          "end_ms": 36920.0,
+          "span": {
+            "end_char": 21,
+            "start_char": 20
+          },
+          "start_ms": 36820.0,
+          "text": "に"
+        },
+        {
+          "confidence": 0.998779296875,
+          "end_ms": 37100.0,
+          "span": {
+            "end_char": 22,
+            "start_char": 21
+          },
+          "start_ms": 36920.0,
+          "text": "似"
+        },
+        {
+          "confidence": 0.99853515625,
+          "end_ms": 37180.0,
+          "span": {
+            "end_char": 23,
+            "start_char": 22
+          },
+          "start_ms": 37100.0,
+          "text": "て"
+        },
+        {
+          "confidence": 0.97998046875,
+          "end_ms": 37320.0,
+          "span": {
+            "end_char": 24,
+            "start_char": 23
+          },
+          "start_ms": 37180.0,
+          "text": "る"
+        },
+        {
+          "confidence": 0.9970703125,
+          "end_ms": 37580.0,
+          "span": {
+            "end_char": 25,
+            "start_char": 24
+          },
+          "start_ms": 37320.0,
+          "text": "ん"
+        },
+        {
+          "confidence": 0.9970703125,
+          "end_ms": 37580.0,
+          "span": {
+            "end_char": 26,
+            "start_char": 25
+          },
+          "start_ms": 37320.0,
+          "text": "で"
+        },
+        {
+          "confidence": 0.9970703125,
+          "end_ms": 37580.0,
+          "span": {
+            "end_char": 27,
+            "start_char": 26
+          },
+          "start_ms": 37320.0,
+          "text": "す"
+        },
+        {
+          "confidence": 0.99853515625,
+          "end_ms": 38240.0,
+          "span": {
+            "end_char": 28,
+            "start_char": 27
+          },
+          "start_ms": 37580.0,
+          "text": "け"
+        },
+        {
+          "confidence": 0.99853515625,
+          "end_ms": 38240.0,
+          "span": {
+            "end_char": 29,
+            "start_char": 28
+          },
+          "start_ms": 37580.0,
+          "text": "ど"
+        },
+        {
+          "confidence": 0.94287109375,
+          "end_ms": 38760.0,
+          "span": {
+            "end_char": 30,
+            "start_char": 29
+          },
+          "start_ms": 38240.0,
+          "text": "で"
+        },
+        {
+          "confidence": 0.94287109375,
+          "end_ms": 38760.0,
+          "span": {
+            "end_char": 31,
+            "start_char": 30
+          },
+          "start_ms": 38240.0,
+          "text": "も"
+        },
+        {
+          "confidence": 0.9189453125,
+          "end_ms": 39040.0,
+          "span": {
+            "end_char": 32,
+            "start_char": 31
+          },
+          "start_ms": 38760.0,
+          "text": "も"
+        },
+        {
+          "confidence": 0.99853515625,
+          "end_ms": 39180.0,
+          "span": {
+            "end_char": 33,
+            "start_char": 32
+          },
+          "start_ms": 39040.0,
+          "text": "っ"
+        },
+        {
+          "confidence": 0.99853515625,
+          "end_ms": 39180.0,
+          "span": {
+            "end_char": 34,
+            "start_char": 33
+          },
+          "start_ms": 39040.0,
+          "text": "と"
+        },
+        {
+          "confidence": 0.99365234375,
+          "end_ms": 39340.0,
+          "span": {
+            "end_char": 35,
+            "start_char": 34
+          },
+          "start_ms": 39180.0,
+          "text": "気"
+        },
+        {
+          "confidence": 0.998779296875,
+          "end_ms": 39440.0,
+          "span": {
+            "end_char": 36,
+            "start_char": 35
+          },
+          "start_ms": 39340.0,
+          "text": "軽"
+        },
+        {
+          "confidence": 0.99853515625,
+          "end_ms": 39620.0,
+          "span": {
+            "end_char": 37,
+            "start_char": 36
+          },
+          "start_ms": 39440.0,
+          "text": "に"
+        },
+        {
+          "confidence": 0.94921875,
+          "end_ms": 39780.0,
+          "span": {
+            "end_char": 38,
+            "start_char": 37
+          },
+          "start_ms": 39620.0,
+          "text": "で"
+        },
+        {
+          "confidence": 0.94921875,
+          "end_ms": 39780.0,
+          "span": {
+            "end_char": 39,
+            "start_char": 38
+          },
+          "start_ms": 39620.0,
+          "text": "き"
+        },
+        {
+          "confidence": 0.9990234375,
+          "end_ms": 39920.0,
+          "span": {
+            "end_char": 40,
+            "start_char": 39
+          },
+          "start_ms": 39780.0,
+          "text": "る"
+        },
+        {
+          "confidence": 0.99755859375,
+          "end_ms": 40180.0,
+          "span": {
+            "end_char": 41,
+            "start_char": 40
+          },
+          "start_ms": 39920.0,
+          "text": "ん"
+        },
+        {
+          "confidence": 0.99755859375,
+          "end_ms": 40180.0,
+          "span": {
+            "end_char": 42,
+            "start_char": 41
+          },
+          "start_ms": 39920.0,
+          "text": "で"
+        },
+        {
+          "confidence": 0.99755859375,
+          "end_ms": 40180.0,
+          "span": {
+            "end_char": 43,
+            "start_char": 42
+          },
+          "start_ms": 39920.0,
+          "text": "す"
+        },
+        {
+          "confidence": 0.99853515625,
+          "end_ms": 40740.0,
+          "span": {
+            "end_char": 44,
+            "start_char": 43
+          },
+          "start_ms": 40180.0,
+          "text": "よ"
+        }
+      ],
+      "translation": null
+    },
+    {
+      "confidence": 0.961004849137931,
+      "end_ms": 49240.0,
+      "id": "utterance-6ea2a45f5609dd4fb908367f",
+      "media_id": "media-0f4c05424432f55bf25ce116",
+      "provenance": [
+        "transcript:asr",
+        "engine:faster-whisper",
+        "model:medium",
+        "version:1.2.1",
+        "source-offset-ms:0",
+        "device=cuda",
+        "compute_type=int8_float16",
+        "cpu_threads=16",
+        "beam_size=5",
+        "vad_filter=true",
+        "model_digest=08e178d48790749d25932bbc082711ddcfdfbc4f",
+        "ctranslate2_version=4.8.1",
+        "audio-stream:0"
+      ],
+      "start_ms": 42060.0,
+      "text": "1チーム5人だからサッカーより少ない人数でできるし コートも小さいんですそうなんですか",
+      "tokens": [
+        {
+          "confidence": 0.3759765625,
+          "end_ms": 42440.0,
+          "span": {
+            "end_char": 1,
+            "start_char": 0
+          },
+          "start_ms": 42060.0,
+          "text": "1"
+        },
+        {
+          "confidence": 0.99560546875,
+          "end_ms": 42680.0,
+          "span": {
+            "end_char": 2,
+            "start_char": 1
+          },
+          "start_ms": 42440.0,
+          "text": "チ"
+        },
+        {
+          "confidence": 1.0,
+          "end_ms": 42820.0,
+          "span": {
+            "end_char": 3,
+            "start_char": 2
+          },
+          "start_ms": 42680.0,
+          "text": "ー"
+        },
+        {
+          "confidence": 1.0,
+          "end_ms": 42820.0,
+          "span": {
+            "end_char": 4,
+            "start_char": 3
+          },
+          "start_ms": 42680.0,
+          "text": "ム"
+        },
+        {
+          "confidence": 0.97607421875,
+          "end_ms": 43020.0,
+          "span": {
+            "end_char": 5,
+            "start_char": 4
+          },
+          "start_ms": 42820.0,
+          "text": "5"
+        },
+        {
+          "confidence": 0.9990234375,
+          "end_ms": 43180.0,
+          "span": {
+            "end_char": 6,
+            "start_char": 5
+          },
+          "start_ms": 43020.0,
+          "text": "人"
+        },
+        {
+          "confidence": 0.99267578125,
+          "end_ms": 43660.0,
+          "span": {
+            "end_char": 7,
+            "start_char": 6
+          },
+          "start_ms": 43180.0,
+          "text": "だ"
+        },
+        {
+          "confidence": 0.99267578125,
+          "end_ms": 43660.0,
+          "span": {
+            "end_char": 8,
+            "start_char": 7
+          },
+          "start_ms": 43180.0,
+          "text": "か"
+        },
+        {
+          "confidence": 0.99267578125,
+          "end_ms": 43660.0,
+          "span": {
+            "end_char": 9,
+            "start_char": 8
+          },
+          "start_ms": 43180.0,
+          "text": "ら"
+        },
+        {
+          "confidence": 0.98388671875,
+          "end_ms": 44000.0,
+          "span": {
+            "end_char": 10,
+            "start_char": 9
+          },
+          "start_ms": 43660.0,
+          "text": "サ"
+        },
+        {
+          "confidence": 1.0,
+          "end_ms": 44140.0,
+          "span": {
+            "end_char": 11,
+            "start_char": 10
+          },
+          "start_ms": 44000.0,
+          "text": "ッ"
+        },
+        {
+          "confidence": 0.99951171875,
+          "end_ms": 44200.0,
+          "span": {
+            "end_char": 12,
+            "start_char": 11
+          },
+          "start_ms": 44140.0,
+          "text": "カ"
+        },
+        {
+          "confidence": 0.99658203125,
+          "end_ms": 44280.0,
+          "span": {
+            "end_char": 13,
+            "start_char": 12
+          },
+          "start_ms": 44200.0,
+          "text": "ー"
+        },
+        {
+          "confidence": 0.994140625,
+          "end_ms": 44400.0,
+          "span": {
+            "end_char": 14,
+            "start_char": 13
+          },
+          "start_ms": 44280.0,
+          "text": "よ"
+        },
+        {
+          "confidence": 0.99951171875,
+          "end_ms": 44540.0,
+          "span": {
+            "end_char": 15,
+            "start_char": 14
+          },
+          "start_ms": 44400.0,
+          "text": "り"
+        },
+        {
+          "confidence": 0.99755859375,
+          "end_ms": 44740.0,
+          "span": {
+            "end_char": 16,
+            "start_char": 15
+          },
+          "start_ms": 44540.0,
+          "text": "少"
+        },
+        {
+          "confidence": 0.99853515625,
+          "end_ms": 44900.0,
+          "span": {
+            "end_char": 17,
+            "start_char": 16
+          },
+          "start_ms": 44740.0,
+          "text": "な"
+        },
+        {
+          "confidence": 0.99853515625,
+          "end_ms": 44900.0,
+          "span": {
+            "end_char": 18,
+            "start_char": 17
+          },
+          "start_ms": 44740.0,
+          "text": "い"
+        },
+        {
+          "confidence": 0.9853515625,
+          "end_ms": 45160.0,
+          "span": {
+            "end_char": 19,
+            "start_char": 18
+          },
+          "start_ms": 44900.0,
+          "text": "人"
+        },
+        {
+          "confidence": 0.99072265625,
+          "end_ms": 45240.0,
+          "span": {
+            "end_char": 20,
+            "start_char": 19
+          },
+          "start_ms": 45160.0,
+          "text": "数"
+        },
+        {
+          "confidence": 0.982421875,
+          "end_ms": 45440.0,
+          "span": {
+            "end_char": 21,
+            "start_char": 20
+          },
+          "start_ms": 45240.0,
+          "text": "で"
+        },
+        {
+          "confidence": 0.94970703125,
+          "end_ms": 45620.0,
+          "span": {
+            "end_char": 22,
+            "start_char": 21
+          },
+          "start_ms": 45440.0,
+          "text": "で"
+        },
+        {
+          "confidence": 0.94970703125,
+          "end_ms": 45620.0,
+          "span": {
+            "end_char": 23,
+            "start_char": 22
+          },
+          "start_ms": 45440.0,
+          "text": "き"
+        },
+        {
+          "confidence": 0.9990234375,
+          "end_ms": 45800.0,
+          "span": {
+            "end_char": 24,
+            "start_char": 23
+          },
+          "start_ms": 45620.0,
+          "text": "る"
+        },
+        {
+          "confidence": 0.97705078125,
+          "end_ms": 46180.0,
+          "span": {
+            "end_char": 25,
+            "start_char": 24
+          },
+          "start_ms": 45800.0,
+          "text": "し"
+        },
+        {
+          "confidence": 0.9794921875,
+          "end_ms": 46540.0,
+          "span": {
+            "end_char": 27,
+            "start_char": 26
+          },
+          "start_ms": 46460.0,
+          "text": "コ"
+        },
+        {
+          "confidence": 0.99853515625,
+          "end_ms": 46600.0,
+          "span": {
+            "end_char": 28,
+            "start_char": 27
+          },
+          "start_ms": 46540.0,
+          "text": "ー"
+        },
+        {
+          "confidence": 0.99853515625,
+          "end_ms": 46600.0,
+          "span": {
+            "end_char": 29,
+            "start_char": 28
+          },
+          "start_ms": 46540.0,
+          "text": "ト"
+        },
+        {
+          "confidence": 0.99072265625,
+          "end_ms": 46880.0,
+          "span": {
+            "end_char": 30,
+            "start_char": 29
+          },
+          "start_ms": 46600.0,
+          "text": "も"
+        },
+        {
+          "confidence": 0.99169921875,
+          "end_ms": 47120.0,
+          "span": {
+            "end_char": 31,
+            "start_char": 30
+          },
+          "start_ms": 46880.0,
+          "text": "小"
+        },
+        {
+          "confidence": 0.99560546875,
+          "end_ms": 47260.0,
+          "span": {
+            "end_char": 32,
+            "start_char": 31
+          },
+          "start_ms": 47120.0,
+          "text": "さ"
+        },
+        {
+          "confidence": 0.99560546875,
+          "end_ms": 47260.0,
+          "span": {
+            "end_char": 33,
+            "start_char": 32
+          },
+          "start_ms": 47120.0,
+          "text": "い"
+        },
+        {
+          "confidence": 0.9873046875,
+          "end_ms": 47800.0,
+          "span": {
+            "end_char": 34,
+            "start_char": 33
+          },
+          "start_ms": 47260.0,
+          "text": "ん"
+        },
+        {
+          "confidence": 0.9873046875,
+          "end_ms": 47800.0,
+          "span": {
+            "end_char": 35,
+            "start_char": 34
+          },
+          "start_ms": 47260.0,
+          "text": "で"
+        },
+        {
+          "confidence": 0.9873046875,
+          "end_ms": 47800.0,
+          "span": {
+            "end_char": 36,
+            "start_char": 35
+          },
+          "start_ms": 47260.0,
+          "text": "す"
+        },
+        {
+          "confidence": 0.97607421875,
+          "end_ms": 48380.0,
+          "span": {
+            "end_char": 37,
+            "start_char": 36
+          },
+          "start_ms": 47800.0,
+          "text": "そ"
+        },
+        {
+          "confidence": 0.97607421875,
+          "end_ms": 48380.0,
+          "span": {
+            "end_char": 38,
+            "start_char": 37
+          },
+          "start_ms": 47800.0,
+          "text": "う"
+        },
+        {
+          "confidence": 0.75927734375,
+          "end_ms": 48620.0,
+          "span": {
+            "end_char": 39,
+            "start_char": 38
+          },
+          "start_ms": 48380.0,
+          "text": "な"
+        },
+        {
+          "confidence": 0.75927734375,
+          "end_ms": 48620.0,
+          "span": {
+            "end_char": 40,
+            "start_char": 39
+          },
+          "start_ms": 48380.0,
+          "text": "ん"
+        },
+        {
+          "confidence": 0.9970703125,
+          "end_ms": 49240.0,
+          "span": {
+            "end_char": 41,
+            "start_char": 40
+          },
+          "start_ms": 48620.0,
+          "text": "で"
+        },
+        {
+          "confidence": 0.9970703125,
+          "end_ms": 49240.0,
+          "span": {
+            "end_char": 42,
+            "start_char": 41
+          },
+          "start_ms": 48620.0,
+          "text": "す"
+        },
+        {
+          "confidence": 0.9970703125,
+          "end_ms": 49240.0,
+          "span": {
+            "end_char": 43,
+            "start_char": 42
+          },
+          "start_ms": 48620.0,
+          "text": "か"
+        }
+      ],
+      "translation": null
+    },
+    {
+      "confidence": 0.8980754983836207,
+      "end_ms": 56720.0,
+      "id": "utterance-94a061d4005adf813b2761f0",
+      "media_id": "media-0f4c05424432f55bf25ce116",
+      "provenance": [
+        "transcript:asr",
+        "engine:faster-whisper",
+        "model:medium",
+        "version:1.2.1",
+        "source-offset-ms:0",
+        "device=cuda",
+        "compute_type=int8_float16",
+        "cpu_threads=16",
+        "beam_size=5",
+        "vad_filter=true",
+        "model_digest=08e178d48790749d25932bbc082711ddcfdfbc4f",
+        "ctranslate2_version=4.8.1",
+        "audio-stream:0"
+      ],
+      "start_ms": 49920.0,
+      "text": "はい今のチームは3分の1ぐらいが外国人で大会にも出たりします すごいですね",
+      "tokens": [
+        {
+          "confidence": 0.78125,
+          "end_ms": 50280.0,
+          "span": {
+            "end_char": 1,
+            "start_char": 0
+          },
+          "start_ms": 49920.0,
+          "text": "は"
+        },
+        {
+          "confidence": 0.78125,
+          "end_ms": 50280.0,
+          "span": {
+            "end_char": 2,
+            "start_char": 1
+          },
+          "start_ms": 49920.0,
+          "text": "い"
+        },
+        {
+          "confidence": 0.45556640625,
+          "end_ms": 50640.0,
+          "span": {
+            "end_char": 3,
+            "start_char": 2
+          },
+          "start_ms": 50280.0,
+          "text": "今"
+        },
+        {
+          "confidence": 0.98388671875,
+          "end_ms": 50840.0,
+          "span": {
+            "end_char": 4,
+            "start_char": 3
+          },
+          "start_ms": 50640.0,
+          "text": "の"
+        },
+        {
+          "confidence": 0.9951171875,
+          "end_ms": 51060.0,
+          "span": {
+            "end_char": 5,
+            "start_char": 4
+          },
+          "start_ms": 50840.0,
+          "text": "チ"
+        },
+        {
+          "confidence": 0.99951171875,
+          "end_ms": 51220.0,
+          "span": {
+            "end_char": 6,
+            "start_char": 5
+          },
+          "start_ms": 51060.0,
+          "text": "ー"
+        },
+        {
+          "confidence": 0.99951171875,
+          "end_ms": 51220.0,
+          "span": {
+            "end_char": 7,
+            "start_char": 6
+          },
+          "start_ms": 51060.0,
+          "text": "ム"
+        },
+        {
+          "confidence": 0.97265625,
+          "end_ms": 51520.0,
+          "span": {
+            "end_char": 8,
+            "start_char": 7
+          },
+          "start_ms": 51220.0,
+          "text": "は"
+        },
+        {
+          "confidence": 0.60107421875,
+          "end_ms": 51740.0,
+          "span": {
+            "end_char": 9,
+            "start_char": 8
+          },
+          "start_ms": 51520.0,
+          "text": "3"
+        },
+        {
+          "confidence": 0.9931640625,
+          "end_ms": 51920.0,
+          "span": {
+            "end_char": 10,
+            "start_char": 9
+          },
+          "start_ms": 51740.0,
+          "text": "分"
+        },
+        {
+          "confidence": 0.99609375,
+          "end_ms": 52100.0,
+          "span": {
+            "end_char": 11,
+            "start_char": 10
+          },
+          "start_ms": 51920.0,
+          "text": "の"
+        },
+        {
+          "confidence": 0.98095703125,
+          "end_ms": 52240.0,
+          "span": {
+            "end_char": 12,
+            "start_char": 11
+          },
+          "start_ms": 52100.0,
+          "text": "1"
+        },
+        {
+          "confidence": 0.72412109375,
+          "end_ms": 52420.0,
+          "span": {
+            "end_char": 13,
+            "start_char": 12
+          },
+          "start_ms": 52240.0,
+          "text": "ぐ"
+        },
+        {
+          "confidence": 0.99609375,
+          "end_ms": 52600.0,
+          "span": {
+            "end_char": 14,
+            "start_char": 13
+          },
+          "start_ms": 52420.0,
+          "text": "ら"
+        },
+        {
+          "confidence": 0.99609375,
+          "end_ms": 52600.0,
+          "span": {
+            "end_char": 15,
+            "start_char": 14
+          },
+          "start_ms": 52420.0,
+          "text": "い"
+        },
+        {
+          "confidence": 0.97314453125,
+          "end_ms": 52720.0,
+          "span": {
+            "end_char": 16,
+            "start_char": 15
+          },
+          "start_ms": 52600.0,
+          "text": "が"
+        },
+        {
+          "confidence": 0.8076171875,
+          "end_ms": 52900.0,
+          "span": {
+            "end_char": 17,
+            "start_char": 16
+          },
+          "start_ms": 52720.0,
+          "text": "外"
+        },
+        {
+          "confidence": 0.9990234375,
+          "end_ms": 53160.0,
+          "span": {
+            "end_char": 18,
+            "start_char": 17
+          },
+          "start_ms": 52900.0,
+          "text": "国"
+        },
+        {
+          "confidence": 0.99755859375,
+          "end_ms": 53340.0,
+          "span": {
+            "end_char": 19,
+            "start_char": 18
+          },
+          "start_ms": 53160.0,
+          "text": "人"
+        },
+        {
+          "confidence": 0.95556640625,
+          "end_ms": 53800.0,
+          "span": {
+            "end_char": 20,
+            "start_char": 19
+          },
+          "start_ms": 53340.0,
+          "text": "で"
+        },
+        {
+          "confidence": 0.79736328125,
+          "end_ms": 54120.0,
+          "span": {
+            "end_char": 21,
+            "start_char": 20
+          },
+          "start_ms": 53800.0,
+          "text": "大"
+        },
+        {
+          "confidence": 0.9921875,
+          "end_ms": 54240.0,
+          "span": {
+            "end_char": 22,
+            "start_char": 21
+          },
+          "start_ms": 54120.0,
+          "text": "会"
+        },
+        {
+          "confidence": 0.9697265625,
+          "end_ms": 54400.0,
+          "span": {
+            "end_char": 23,
+            "start_char": 22
+          },
+          "start_ms": 54240.0,
+          "text": "に"
+        },
+        {
+          "confidence": 0.99462890625,
+          "end_ms": 54520.0,
+          "span": {
+            "end_char": 24,
+            "start_char": 23
+          },
+          "start_ms": 54400.0,
+          "text": "も"
+        },
+        {
+          "confidence": 0.95947265625,
+          "end_ms": 54700.0,
+          "span": {
+            "end_char": 25,
+            "start_char": 24
+          },
+          "start_ms": 54520.0,
+          "text": "出"
+        },
+        {
+          "confidence": 0.99072265625,
+          "end_ms": 54780.0,
+          "span": {
+            "end_char": 26,
+            "start_char": 25
+          },
+          "start_ms": 54700.0,
+          "text": "た"
+        },
+        {
+          "confidence": 0.998046875,
+          "end_ms": 54940.0,
+          "span": {
+            "end_char": 27,
+            "start_char": 26
+          },
+          "start_ms": 54780.0,
+          "text": "り"
+        },
+        {
+          "confidence": 0.97412109375,
+          "end_ms": 55620.0,
+          "span": {
+            "end_char": 28,
+            "start_char": 27
+          },
+          "start_ms": 54940.0,
+          "text": "し"
+        },
+        {
+          "confidence": 0.97412109375,
+          "end_ms": 55620.0,
+          "span": {
+            "end_char": 29,
+            "start_char": 28
+          },
+          "start_ms": 54940.0,
+          "text": "ま"
+        },
+        {
+          "confidence": 0.97412109375,
+          "end_ms": 55620.0,
+          "span": {
+            "end_char": 30,
+            "start_char": 29
+          },
+          "start_ms": 54940.0,
+          "text": "す"
+        },
+        {
+          "confidence": 0.283935546875,
+          "end_ms": 56120.0,
+          "span": {
+            "end_char": 32,
+            "start_char": 31
+          },
+          "start_ms": 55620.0,
+          "text": "す"
+        },
+        {
+          "confidence": 0.9404296875,
+          "end_ms": 56240.0,
+          "span": {
+            "end_char": 33,
+            "start_char": 32
+          },
+          "start_ms": 56120.0,
+          "text": "ご"
+        },
+        {
+          "confidence": 0.9892578125,
+          "end_ms": 56360.0,
+          "span": {
+            "end_char": 34,
+            "start_char": 33
+          },
+          "start_ms": 56240.0,
+          "text": "い"
+        },
+        {
+          "confidence": 0.94189453125,
+          "end_ms": 56720.0,
+          "span": {
+            "end_char": 35,
+            "start_char": 34
+          },
+          "start_ms": 56360.0,
+          "text": "で"
+        },
+        {
+          "confidence": 0.94189453125,
+          "end_ms": 56720.0,
+          "span": {
+            "end_char": 36,
+            "start_char": 35
+          },
+          "start_ms": 56360.0,
+          "text": "す"
+        },
+        {
+          "confidence": 0.94189453125,
+          "end_ms": 56720.0,
+          "span": {
+            "end_char": 37,
+            "start_char": 36
+          },
+          "start_ms": 56360.0,
+          "text": "ね"
+        }
+      ],
+      "translation": null
+    }
+  ]
+}

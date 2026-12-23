@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "source_sha256": "a6b67c6152d2b4d765ee756c8832ad5b668cd2b3519280b9d286a2eb42c423a8",
+  "source_language": "en",
+  "target_language": "vi",
+  "audio_provider": "google",
+  "microsoft_voice": null,
+  "sentences": {
+    "island-122849db1d250d9897b9290e": {
+      "translation": "Xin lỗi."
+    },
+    "island-0a2fd4921eed8aedb79045ae": {
+      "translation": "Nhà ga xe lửa ở đâu?"
+    },
+    "island-475259891dc0191d1dae584b": {
+      "translation": "Nó có ở gần đây không?"
+    },
+    "island-5d942b7a61b2d62b0f790033": {
+      "translation": "Hãy chỉ cho tôi trên bản đồ."
+    },
+    "island-462fd2f0a6bc1e9f9304da9d": {
+      "translation": "Tôi nên đi bên trái hay bên phải?"
+    },
+    "island-bd20d6dd3fb191fa8a95fb9d": {
+      "translation": "Tôi muốn mua một vé."
+    },
+    "island-65b9b573d1d2ea72b74aec93": {
+      "translation": "Tàu khởi hành lúc mấy giờ?"
+    },
+    "island-278d63012ceef19beed3d41b": {
+      "translation": "Chuyến đi mất bao lâu?"
+    },
+    "island-ae86a609c2d7a48fd2d89ca3": {
+      "translation": "Cảm ơn sự giúp đỡ của bạn."
+    }
+  }
+}

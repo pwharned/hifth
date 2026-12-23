@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "source_sha256": "d34aae76be75e82de3e782a0fdf141c19be23ac5a32b194683f227bc093ca7a2",
+  "source_language": "en",
+  "target_language": "vi",
+  "audio_provider": "google",
+  "microsoft_voice": null,
+  "sentences": {
+    "island-d50844460c9c6e77e6278260": {
+      "translation": "Tôi đói."
+    },
+    "island-ea15baec27c4a0028641b69e": {
+      "translation": "Tôi muốn ăn gì đó."
+    },
+    "island-0a56e42324e1cedc6c5e238a": {
+      "translation": "Tôi thích cơm, rau và thịt gà."
+    },
+    "island-b34f34de919c52ad52922f7f": {
+      "translation": "Tôi không ăn nhiều thịt."
+    },
+    "island-26d73d52a5c83c3b01ec1a19": {
+      "translation": "Tôi cũng muốn một ít nước."
+    },
+    "island-5bac6cfa23d417708bef0903": {
+      "translation": "Thức ăn này rất ngon."
+    },
+    "island-ef7c46fc39e1023cc48fd8a2": {
+      "translation": "Cho tôi xin thêm một ít nữa được không?"
+    },
+    "island-060b0937179c1901e31db43b": {
+      "translation": "Nó có giá bao nhiêu?"
+    },
+    "island-1cb632adf90fffcbb80e1752": {
+      "translation": "Bạn thích ăn gì?"
+    }
+  }
+}

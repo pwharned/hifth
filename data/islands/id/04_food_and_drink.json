@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "source_sha256": "d34aae76be75e82de3e782a0fdf141c19be23ac5a32b194683f227bc093ca7a2",
+  "source_language": "en",
+  "target_language": "id",
+  "audio_provider": "google",
+  "microsoft_voice": null,
+  "sentences": {
+    "island-370271e558e29658dacd46c8": {
+      "translation": "saya lapar."
+    },
+    "island-9453b708310bd9f1b6800049": {
+      "translation": "Saya ingin sesuatu untuk dimakan."
+    },
+    "island-58c3f44efa6ad762bf490739": {
+      "translation": "Saya suka nasi, sayuran, dan ayam."
+    },
+    "island-f29fe96522bca6894907861a": {
+      "translation": "Saya tidak makan banyak daging."
+    },
+    "island-df6690544f078d52f131d194": {
+      "translation": "Saya juga ingin air."
+    },
+    "island-f92b2f31d290c25481825c38": {
+      "translation": "Makanan ini sangat enak."
+    },
+    "island-7327aecd519a4798ea70f5c8": {
+      "translation": "Bolehkah saya meminta lebih banyak lagi?"
+    },
+    "island-6082e5bcc82029d6a0aa44c6": {
+      "translation": "Harganya berapa?"
+    },
+    "island-28b9b2aae92ea249ae836545": {
+      "translation": "Apa yang kamu suka makan?"
+    }
+  }
+}

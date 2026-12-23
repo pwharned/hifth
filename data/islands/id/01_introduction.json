@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "source_sha256": "ae1c7a9a28e1646e50503966bfa15afa465062c65cead209d513b297ee62b9f3",
+  "source_language": "en",
+  "target_language": "id",
+  "audio_provider": "google",
+  "microsoft_voice": null,
+  "sentences": {
+    "island-43ddae0969b3d10d86dc56dd": {
+      "translation": "Halo."
+    },
+    "island-f995c96729c73f0d01e0a2e8": {
+      "translation": "Nama saya adalah..."
+    },
+    "island-e2850530bb89be5c62238a96": {
+      "translation": "saya dari..."
+    },
+    "island-054d838e412f088cd45af04e": {
+      "translation": "Saya berbicara bahasa Inggris."
+    },
+    "island-a22e0014061958c62426f288": {
+      "translation": "Saya sedang belajar bahasa baru."
+    },
+    "island-0a85b7e702b0f2b2fcf9c3bb": {
+      "translation": "Saya suka membaca buku."
+    },
+    "island-df26cddf2c312db72e01a0ef": {
+      "translation": "Saya juga suka mendengarkan musik."
+    },
+    "island-ebcdd7308f9fa2d59e462120": {
+      "translation": "Senang bertemu denganmu."
+    },
+    "island-cdab38fdcae9d22003c123f7": {
+      "translation": "Siapa namamu?"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "source_sha256": "d3c6e2dc0bc6d2b2d5854c89b816c296f75237f73cc679e16a986777e93a5c73",
+  "source_language": "en",
+  "target_language": "id",
+  "audio_provider": "google",
+  "microsoft_voice": null,
+  "sentences": {
+    "island-5827faf24c9a43ff2da02565": {
+      "translation": "Saya memiliki keluarga kecil."
+    },
+    "island-87aaf556f47dab5cf3afc79d": {
+      "translation": "Keluarga saya sangat penting bagi saya."
+    },
+    "island-a49931093d01577ce567e97c": {
+      "translation": "Saya punya satu saudara laki-laki."
+    },
+    "island-b8ff64c6ad1b92906724caf9": {
+      "translation": "Saya juga mempunyai satu saudara perempuan."
+    },
+    "island-f360e2ece361b3b08a0840d2": {
+      "translation": "Orang tua saya tinggal di kota lain."
+    },
+    "island-504d8c3d96785c40015a6b46": {
+      "translation": "Saya berbicara dengan mereka setiap minggu."
+    },
+    "island-bd29501c76460936abec2fd4": {
+      "translation": "Saya punya beberapa teman baik."
+    },
+    "island-5ebb66947aa798e8a904ada9": {
+      "translation": "Kami suka makan dan ngobrol bersama."
+    },
+    "island-50362c5c5bf45bb91e5b05c4": {
+      "translation": "Apakah Anda memiliki keluarga besar?"
+    }
+  }
+}

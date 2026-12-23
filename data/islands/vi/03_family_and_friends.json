@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "source_sha256": "d3c6e2dc0bc6d2b2d5854c89b816c296f75237f73cc679e16a986777e93a5c73",
+  "source_language": "en",
+  "target_language": "vi",
+  "audio_provider": "google",
+  "microsoft_voice": null,
+  "sentences": {
+    "island-8366befa2893e48cf3df2514": {
+      "translation": "Tôi có một gia đình nhỏ."
+    },
+    "island-527f398a6e26bd6686b8214f": {
+      "translation": "Gia đình tôi rất quan trọng với tôi."
+    },
+    "island-60f5fb1bfc21094f00ff42b1": {
+      "translation": "Tôi có một người anh trai."
+    },
+    "island-85de2976623d88b66477d11c": {
+      "translation": "Tôi cũng có một người chị."
+    },
+    "island-77c0b37718494cf5acdb6b40": {
+      "translation": "Bố mẹ tôi sống ở thành phố khác."
+    },
+    "island-9a66efc125671f6d36604cf3": {
+      "translation": "Tôi nói chuyện với họ mỗi tuần."
+    },
+    "island-ba0258faf54b0c96f48ce912": {
+      "translation": "Tôi có một vài người bạn tốt."
+    },
+    "island-01001ed328a0bcb362463a9a": {
+      "translation": "Chúng tôi thích ăn uống và nói chuyện cùng nhau."
+    },
+    "island-d1f679fae7c66fcb1897da6a": {
+      "translation": "Bạn có một gia đình lớn?"
+    }
+  }
+}
